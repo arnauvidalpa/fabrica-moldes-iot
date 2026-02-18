@@ -1,0 +1,5354 @@
+[
+    {
+        "id": "cb172369d961f4cd",
+        "type": "tab",
+        "label": "Fabrica Moldes - Principal",
+        "disabled": false,
+        "info": "Flujo principal: MQTT wildcard, router, handlers, PostgreSQL"
+    },
+    {
+        "id": "a60c26332f7676e6",
+        "type": "tab",
+        "label": "Dashboard - Órdenes y Global",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "aa1dd411b2b73cea",
+        "type": "tab",
+        "label": "Dashboard - OP003 NaOH",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "2afc856ff71a6fbf",
+        "type": "tab",
+        "label": "Dashboard - OP006 Secado",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "081f4adc5b17644e",
+        "type": "tab",
+        "label": "Dashboard - Manuales",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "69bf6c05e2621b06",
+        "type": "tab",
+        "label": "Dashboard - Alarmas",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "63844ba242d08c2e",
+        "type": "tab",
+        "label": "Watchdog",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "10037d0d32692a91",
+        "type": "tab",
+        "label": "Dashboard - Recetas",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "c4774d337d0476ee",
+        "type": "tab",
+        "label": "Dashboard - OP005 Aclarado",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "3ca8d078e9fa9972",
+        "type": "tab",
+        "label": "Dashboard - OP009 Acetona",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "ce7ed4a903f346fc",
+        "type": "subflow",
+        "name": "Parse MQTT Topic",
+        "info": "Extrae machineId y msgType del topic MQTT",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "af29ea99a1024674"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 540,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "3282dd8005b248f5",
+        "type": "subflow",
+        "name": "Guardar Registro Operación",
+        "info": "INSERT en operation_logs + actualiza work_orders",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "3cc36c6e11ec451a"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 700,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "6b58d10e9c784d58",
+        "type": "subflow",
+        "name": "Enviar Comando a Máquina",
+        "info": "Publica un comando MQTT a una máquina específica.\nmsg.machineId, msg.cmdType, msg.payload",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "ed5dbca23fd24b7a"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 700,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "0b606aa01d414d81",
+        "type": "subflow",
+        "name": "Guardar Versión Receta",
+        "info": "Versiona una receta en PostgreSQL y publica la nueva versión por MQTT retain",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "6cbe15a88e734499"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 800,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "87d9ae4fba008610",
+        "type": "subflow",
+        "name": "Parse MQTT Topic (1)",
+        "info": "Extrae machineId y msgType del topic MQTT",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "e6e340c4ee4b0478"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 540,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "5388fa6269bbb5cb",
+        "type": "subflow",
+        "name": "Guardar Registro Operación (1)",
+        "info": "INSERT en operation_logs + actualiza work_orders",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "a10c11c7c220c0fc"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 700,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "2f3ed58423672343",
+        "type": "subflow",
+        "name": "Enviar Comando a Máquina (1)",
+        "info": "Publica un comando MQTT a una máquina específica.\nmsg.machineId, msg.cmdType, msg.payload",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "dee03bcbfba7fcae"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 700,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "64abd0eccdf7299e",
+        "type": "subflow",
+        "name": "Guardar Versión Receta (1)",
+        "info": "Versiona una receta en PostgreSQL y publica la nueva versión por MQTT retain",
+        "category": "fabrica",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "e353e45efc812d84"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 800,
+                "y": 80,
+                "wires": []
+            }
+        ],
+        "env": [],
+        "meta": {}
+    },
+    {
+        "id": "b44707e4e9ec2261",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3199fc2ee9342e80",
+        "type": "ui_tab",
+        "name": "Control Maquina",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "7c6b53f90f37d65f",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "9de19f4691aba08a",
+        "type": "ui_group",
+        "name": "Configuración",
+        "tab": "3199fc2ee9342e80",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a2d8b74d0402487b",
+        "type": "mqtt-broker",
+        "name": "Mosquitto Fabrica",
+        "broker": "192.168.1.100",
+        "port": "1883",
+        "clientid": "nodered_fabrica",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "fabrica/sistema/nodered",
+        "birthQos": "1",
+        "birthRetain": true,
+        "birthPayload": "{\"estado\":\"online\"}",
+        "closeTopic": "fabrica/sistema/nodered",
+        "closeQos": "1",
+        "closeRetain": true,
+        "closePayload": "{\"estado\":\"offline\"}"
+    },
+    {
+        "id": "ef8bb70f432244d2",
+        "type": "ui_tab",
+        "name": "Órdenes",
+        "icon": "fa-list-alt",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "a1638b35940e41c9",
+        "type": "ui_tab",
+        "name": "OP003 NaOH",
+        "icon": "fa-flask",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "0382fc79804f4e81",
+        "type": "ui_tab",
+        "name": "OP005 Aclarado",
+        "icon": "fa-tint",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "dc323e57518941b5",
+        "type": "ui_tab",
+        "name": "OP006 Secado",
+        "icon": "fa-fire",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "a9c4a7cf99a64950",
+        "type": "ui_tab",
+        "name": "OP009 Acetona",
+        "icon": "fa-recycle",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "d1078a0838884903",
+        "type": "ui_tab",
+        "name": "Manuales",
+        "icon": "fa-hand-paper-o",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "69ea442425724d3b",
+        "type": "ui_tab",
+        "name": "Alarmas",
+        "icon": "fa-bell",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "6ef7f493dff84905",
+        "type": "ui_tab",
+        "name": "Recetas",
+        "icon": "fa-book",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "db3eb66c1be84b96",
+        "type": "ui_group",
+        "name": "Nueva Orden de Fabricación",
+        "tab": "ef8bb70f432244d2",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "81213ae8628d4c0e",
+        "type": "ui_group",
+        "name": "Historial de Órdenes",
+        "tab": "ef8bb70f432244d2",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "c5f420ca550e4867",
+        "type": "ui_group",
+        "name": "Estado en Tiempo Real",
+        "tab": "a1638b35940e41c9",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "e862af67458e40e0",
+        "type": "ui_group",
+        "name": "Comandos",
+        "tab": "a1638b35940e41c9",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "1d99b1a2383d4f73",
+        "type": "ui_group",
+        "name": "Receta Activa",
+        "tab": "a1638b35940e41c9",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "9599b750791f4f00",
+        "type": "ui_group",
+        "name": "Estado en Tiempo Real",
+        "tab": "0382fc79804f4e81",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "8347c79822ab428c",
+        "type": "ui_group",
+        "name": "Comandos",
+        "tab": "0382fc79804f4e81",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "0e6ff21ec01b4c06",
+        "type": "ui_group",
+        "name": "Receta Activa",
+        "tab": "0382fc79804f4e81",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "0ae246ded5be4bb5",
+        "type": "ui_group",
+        "name": "Estado en Tiempo Real",
+        "tab": "dc323e57518941b5",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "e0a5895791804af2",
+        "type": "ui_group",
+        "name": "Comandos",
+        "tab": "dc323e57518941b5",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "830dd18c1068476c",
+        "type": "ui_group",
+        "name": "Receta Activa",
+        "tab": "dc323e57518941b5",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "d8d00ba248bd4cf5",
+        "type": "ui_group",
+        "name": "Estado en Tiempo Real",
+        "tab": "a9c4a7cf99a64950",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "e1686904bf064850",
+        "type": "ui_group",
+        "name": "Comandos",
+        "tab": "a9c4a7cf99a64950",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "01bfdeadd4b44314",
+        "type": "ui_group",
+        "name": "Receta Activa",
+        "tab": "a9c4a7cf99a64950",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "fb468877bc9341eb",
+        "type": "ui_group",
+        "name": "Registrar Operación Manual",
+        "tab": "d1078a0838884903",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "e504aa72fcaa4f96",
+        "type": "ui_group",
+        "name": "Historial Operaciones",
+        "tab": "d1078a0838884903",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "bca89778cd8f444d",
+        "type": "ui_group",
+        "name": "Alarmas Activas",
+        "tab": "69ea442425724d3b",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "119a895aa32447bc",
+        "type": "ui_group",
+        "name": "Heartbeat Máquinas",
+        "tab": "69ea442425724d3b",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "ac010299629f4991",
+        "type": "ui_group",
+        "name": "Recetas Activas",
+        "tab": "6ef7f493dff84905",
+        "order": 1,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "dd2a117881f44b85",
+        "type": "ui_group",
+        "name": "Historial Versiones",
+        "tab": "6ef7f493dff84905",
+        "order": 2,
+        "disp": true,
+        "width": "24",
+        "collapse": false
+    },
+    {
+        "id": "c40aa1773d554bc0",
+        "type": "postgreSQLConfig",
+        "name": "dbConnection",
+        "host": "localhost",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "postgres",
+        "databaseFieldType": "str",
+        "ssl": "true",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "user": "postgres",
+        "userFieldType": "str",
+        "password": "postgres",
+        "passwordFieldType": "str"
+    },
+    {
+        "id": "af29ea99a1024674",
+        "type": "function",
+        "z": "ce7ed4a903f346fc",
+        "name": "Parsear Topic",
+        "func": "\n// fabrica/maquinas/{machineId}/{msgType}\nconst parts = msg.topic.split('/');\nif (parts.length < 4) {\n    // topic de sistema o tablet\n    if (parts[1] === 'tablet') {\n        msg.machineId = 'TABLET';\n        msg.msgType   = parts[2] || 'event';\n    } else {\n        msg.machineId = parts[1] || 'UNKNOWN';\n        msg.msgType   = parts[2] || 'UNKNOWN';\n    }\n} else {\n    msg.machineId = parts[2];   // OP003, OP005, OP006, OP009\n    msg.msgType   = parts[3];   // telemetry, status, heartbeat, alarm\n    if (parts[4]) msg.subType = parts[4]; // cmd subtype si aplica\n}\n\n// Parsear JSON payload si viene como Buffer/string\nif (typeof msg.payload === 'string' || Buffer.isBuffer(msg.payload)) {\n    try {\n        msg.payload = JSON.parse(msg.payload.toString());\n    } catch(e) {\n        // payload no es JSON (ej: \"STOP\"), dejar como string\n    }\n}\n\n// Timestamp de recepción\nmsg.receivedAt = new Date().toISOString();\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 300,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3cc36c6e11ec451a",
+        "type": "function",
+        "z": "3282dd8005b248f5",
+        "name": "Preparar SQL INSERT",
+        "func": "\nconst d = msg.payload;\nconst op = d.op_codigo || msg.machineId || 'UNKNOWN';\n\n// INSERT en operation_logs\nmsg.query = `\n    INSERT INTO fabrica.operation_logs\n        (sn, op_codigo, receta_id, inicio, fin, ok, obs,\n         abs_kg, pla_kg, qty_prep_g, qty_rem_g, payload_json)\n    VALUES (\n        $1, $2, $3,\n        $4::timestamptz, $5::timestamptz,\n        $6, $7,\n        $8, $9, $10, $11,\n        $12::jsonb\n    )\n    ON CONFLICT DO NOTHING\n    RETURNING id;\n`;\nmsg.params = [\n    d.sn           || '',\n    op,\n    d.receta_id    || null,\n    d.inicio       || null,\n    d.fin          || null,\n    d.ok           != null ? d.ok : null,\n    d.obs          || null,\n    d.abs_kg       || null,\n    d.pla_kg       || null,\n    d.qty_prep_g   || null,\n    d.qty_rem_g    || null,\n    JSON.stringify(d)\n];\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "87600f2856b24d11"
+            ]
+        ]
+    },
+    {
+        "id": "87600f2856b24d11",
+        "type": "postgresql",
+        "z": "3282dd8005b248f5",
+        "name": "INSERT operation_logs",
+        "query": "",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 500,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ed5dbca23fd24b7a",
+        "type": "function",
+        "z": "6b58d10e9c784d58",
+        "name": "Construir Topic Comando",
+        "func": "\nconst machineId = msg.machineId || 'OP003';\nconst cmdType   = msg.cmdType   || 'stop';\nmsg.topic = `fabrica/maquinas/${machineId}/cmd/${cmdType}`;\nif (typeof msg.payload === 'object') {\n    msg.payload = JSON.stringify(msg.payload);\n}\nmsg.qos    = 1;\nmsg.retain = false;\nnode.log(`CMD → ${msg.topic}: ${msg.payload}`);\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "a8bb9192b7f145f0"
+            ]
+        ]
+    },
+    {
+        "id": "a8bb9192b7f145f0",
+        "type": "mqtt out",
+        "z": "6b58d10e9c784d58",
+        "name": "MQTT Publish CMD",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "broker": "a2d8b74d0402487b",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "6cbe15a88e734499",
+        "type": "function",
+        "z": "0b606aa01d414d81",
+        "name": "Preparar Upsert Receta",
+        "func": "\nconst r = msg.payload;   // objeto receta completo desde ui-table\nconst opCodigo = r.op_codigo || msg.machineId || 'OP003';\n\n// Generar receta_id si no viene: RP-OP003_YY\nif (!r.receta_id) {\n    const yy = String(new Date().getFullYear()).slice(-2) +\n               String(new Date().getMonth()+1).padStart(2,'0');\n    r.receta_id = `RP-${opCodigo}_${yy}`;\n}\nmsg._receta_id  = r.receta_id;\nmsg._op_codigo  = opCodigo;\nmsg._params_str = JSON.stringify(r);\nmsg._reason     = r.change_reason || 'Actualización desde dashboard';\n\n// UPSERT en recipes\nmsg.query = `\n    INSERT INTO fabrica.recipes (receta_id, op_codigo, descripcion, version_actual, activa)\n    VALUES ($1, $2, $3, 1, true)\n    ON CONFLICT (receta_id) DO UPDATE\n        SET version_actual = fabrica.recipes.version_actual + 1,\n            descripcion    = EXCLUDED.descripcion,\n            updated_at     = NOW()\n    RETURNING receta_id, version_actual;\n`;\nmsg.params = [r.receta_id, opCodigo, r.descripcion || ''];\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 260,
+        "y": 80,
+        "wires": [
+            [
+                "e4debfa40fe64a4d"
+            ]
+        ]
+    },
+    {
+        "id": "7bda05c97fcf43a6",
+        "type": "function",
+        "z": "0b606aa01d414d81",
+        "name": "Preparar INSERT version",
+        "func": "\n// El resultado del UPSERT tiene la versión actual\nconst row = msg.payload && msg.payload[0];\nconst version = row ? row.version_actual : 1;\n\nmsg.query = `\n    INSERT INTO fabrica.recipe_versions\n        (receta_id, version, params_json, change_reason)\n    VALUES ($1, $2, $3::jsonb, $4)\n    ON CONFLICT (receta_id, version) DO NOTHING;\n`;\nmsg.params = [\n    msg._receta_id,\n    version,\n    msg._params_str,\n    msg._reason\n];\n// Guardar para publicación MQTT\nmsg._version = version;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 440,
+        "y": 160,
+        "wires": [
+            [
+                "81b39d8dad5e4580"
+            ]
+        ]
+    },
+    {
+        "id": "81b39d8dad5e4580",
+        "type": "function",
+        "z": "0b606aa01d414d81",
+        "name": "Publicar receta activa (retain)",
+        "func": "\n// Publicar en fabrica/recetas/{op}/activa con retain=true\n// para que los ESP32 la reciban al conectarse\nconst receta = JSON.parse(msg._params_str);\nmsg.topic   = `fabrica/recetas/${msg._op_codigo}/activa`;\nmsg.payload = JSON.stringify(receta);\nmsg.qos     = 1;\nmsg.retain  = true;\nnode.status({fill:'green', shape:'dot',\n    text:`v${msg._version} publicada: ${msg._receta_id}`});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 620,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e4debfa40fe64a4d",
+        "type": "postgresql",
+        "z": "0b606aa01d414d81",
+        "name": "UPSERT recipes",
+        "query": "",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 440,
+        "y": 80,
+        "wires": [
+            [
+                "7bda05c97fcf43a6"
+            ]
+        ]
+    },
+    {
+        "id": "e6e340c4ee4b0478",
+        "type": "function",
+        "z": "87d9ae4fba008610",
+        "name": "Parsear Topic",
+        "func": "\n// fabrica/maquinas/{machineId}/{msgType}\nconst parts = msg.topic.split('/');\nif (parts.length < 4) {\n    // topic de sistema o tablet\n    if (parts[1] === 'tablet') {\n        msg.machineId = 'TABLET';\n        msg.msgType   = parts[2] || 'event';\n    } else {\n        msg.machineId = parts[1] || 'UNKNOWN';\n        msg.msgType   = parts[2] || 'UNKNOWN';\n    }\n} else {\n    msg.machineId = parts[2];   // OP003, OP005, OP006, OP009\n    msg.msgType   = parts[3];   // telemetry, status, heartbeat, alarm\n    if (parts[4]) msg.subType = parts[4]; // cmd subtype si aplica\n}\n\n// Parsear JSON payload si viene como Buffer/string\nif (typeof msg.payload === 'string' || Buffer.isBuffer(msg.payload)) {\n    try {\n        msg.payload = JSON.parse(msg.payload.toString());\n    } catch(e) {\n        // payload no es JSON (ej: \"STOP\"), dejar como string\n    }\n}\n\n// Timestamp de recepción\nmsg.receivedAt = new Date().toISOString();\n\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 300,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a10c11c7c220c0fc",
+        "type": "function",
+        "z": "5388fa6269bbb5cb",
+        "name": "Preparar SQL INSERT",
+        "func": "\nconst d = msg.payload;\nconst op = d.op_codigo || msg.machineId || 'UNKNOWN';\n\n// INSERT en operation_logs\nmsg.query = `\n    INSERT INTO fabrica.operation_logs\n        (sn, op_codigo, receta_id, inicio, fin, ok, obs,\n         abs_kg, pla_kg, qty_prep_g, qty_rem_g, payload_json)\n    VALUES (\n        $1, $2, $3,\n        $4::timestamptz, $5::timestamptz,\n        $6, $7,\n        $8, $9, $10, $11,\n        $12::jsonb\n    )\n    ON CONFLICT DO NOTHING\n    RETURNING id;\n`;\nmsg.params = [\n    d.sn           || '',\n    op,\n    d.receta_id    || null,\n    d.inicio       || null,\n    d.fin          || null,\n    d.ok           != null ? d.ok : null,\n    d.obs          || null,\n    d.abs_kg       || null,\n    d.pla_kg       || null,\n    d.qty_prep_g   || null,\n    d.qty_rem_g    || null,\n    JSON.stringify(d)\n];\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "68874d14de654c9c"
+            ]
+        ]
+    },
+    {
+        "id": "68874d14de654c9c",
+        "type": "postgresql",
+        "z": "5388fa6269bbb5cb",
+        "name": "INSERT operation_logs",
+        "query": "",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 500,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "dee03bcbfba7fcae",
+        "type": "function",
+        "z": "2f3ed58423672343",
+        "name": "Construir Topic Comando",
+        "func": "\nconst machineId = msg.machineId || 'OP003';\nconst cmdType   = msg.cmdType   || 'stop';\nmsg.topic = `fabrica/maquinas/${machineId}/cmd/${cmdType}`;\nif (typeof msg.payload === 'object') {\n    msg.payload = JSON.stringify(msg.payload);\n}\nmsg.qos    = 1;\nmsg.retain = false;\nnode.log(`CMD → ${msg.topic}: ${msg.payload}`);\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 300,
+        "y": 80,
+        "wires": [
+            [
+                "b03bc0ce6a1f0f03"
+            ]
+        ]
+    },
+    {
+        "id": "b03bc0ce6a1f0f03",
+        "type": "mqtt out",
+        "z": "2f3ed58423672343",
+        "name": "MQTT Publish CMD",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "broker": "a2d8b74d0402487b",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "e353e45efc812d84",
+        "type": "function",
+        "z": "64abd0eccdf7299e",
+        "name": "Preparar Upsert Receta",
+        "func": "\nconst r = msg.payload;   // objeto receta completo desde ui-table\nconst opCodigo = r.op_codigo || msg.machineId || 'OP003';\n\n// Generar receta_id si no viene: RP-OP003_YY\nif (!r.receta_id) {\n    const yy = String(new Date().getFullYear()).slice(-2) +\n               String(new Date().getMonth()+1).padStart(2,'0');\n    r.receta_id = `RP-${opCodigo}_${yy}`;\n}\nmsg._receta_id  = r.receta_id;\nmsg._op_codigo  = opCodigo;\nmsg._params_str = JSON.stringify(r);\nmsg._reason     = r.change_reason || 'Actualización desde dashboard';\n\n// UPSERT en recipes\nmsg.query = `\n    INSERT INTO fabrica.recipes (receta_id, op_codigo, descripcion, version_actual, activa)\n    VALUES ($1, $2, $3, 1, true)\n    ON CONFLICT (receta_id) DO UPDATE\n        SET version_actual = fabrica.recipes.version_actual + 1,\n            descripcion    = EXCLUDED.descripcion,\n            updated_at     = NOW()\n    RETURNING receta_id, version_actual;\n`;\nmsg.params = [r.receta_id, opCodigo, r.descripcion || ''];\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 260,
+        "y": 80,
+        "wires": [
+            [
+                "f94be7c2df1abceb"
+            ]
+        ]
+    },
+    {
+        "id": "0e871182e339d515",
+        "type": "function",
+        "z": "64abd0eccdf7299e",
+        "name": "Preparar INSERT version",
+        "func": "\n// El resultado del UPSERT tiene la versión actual\nconst row = msg.payload && msg.payload[0];\nconst version = row ? row.version_actual : 1;\n\nmsg.query = `\n    INSERT INTO fabrica.recipe_versions\n        (receta_id, version, params_json, change_reason)\n    VALUES ($1, $2, $3::jsonb, $4)\n    ON CONFLICT (receta_id, version) DO NOTHING;\n`;\nmsg.params = [\n    msg._receta_id,\n    version,\n    msg._params_str,\n    msg._reason\n];\n// Guardar para publicación MQTT\nmsg._version = version;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 440,
+        "y": 160,
+        "wires": [
+            [
+                "2db877889ebe1aae"
+            ]
+        ]
+    },
+    {
+        "id": "2db877889ebe1aae",
+        "type": "function",
+        "z": "64abd0eccdf7299e",
+        "name": "Publicar receta activa (retain)",
+        "func": "\n// Publicar en fabrica/recetas/{op}/activa con retain=true\n// para que los ESP32 la reciban al conectarse\nconst receta = JSON.parse(msg._params_str);\nmsg.topic   = `fabrica/recetas/${msg._op_codigo}/activa`;\nmsg.payload = JSON.stringify(receta);\nmsg.qos     = 1;\nmsg.retain  = true;\nnode.status({fill:'green', shape:'dot',\n    text:`v${msg._version} publicada: ${msg._receta_id}`});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 620,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f94be7c2df1abceb",
+        "type": "postgresql",
+        "z": "64abd0eccdf7299e",
+        "name": "UPSERT recipes",
+        "query": "",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 440,
+        "y": 80,
+        "wires": [
+            [
+                "0e871182e339d515"
+            ]
+        ]
+    },
+    {
+        "id": "c72574636503a7f5",
+        "type": "mqtt in",
+        "z": "cb172369d961f4cd",
+        "name": "MQTT Wildcard fabrica/+/+/+",
+        "topic": "fabrica/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "a2d8b74d0402487b",
+        "inputs": 0,
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "1af8b0c735372f8f"
+            ]
+        ]
+    },
+    {
+        "id": "1af8b0c735372f8f",
+        "type": "subflow:87d9ae4fba008610",
+        "z": "cb172369d961f4cd",
+        "name": "Parse Topic",
+        "x": 340,
+        "y": 200,
+        "wires": [
+            [
+                "f9b75d3d63274155"
+            ]
+        ]
+    },
+    {
+        "id": "f9b75d3d63274155",
+        "type": "function",
+        "z": "cb172369d961f4cd",
+        "name": "Router Principal",
+        "func": "\n// Guardar último mensaje por máquina en context\nconst store = flow.get('machineData') || {};\nif (msg.machineId && msg.machineId !== 'UNKNOWN') {\n    if (!store[msg.machineId]) store[msg.machineId] = {};\n    store[msg.machineId][msg.msgType] = {\n        payload: msg.payload,\n        ts: msg.receivedAt\n    };\n    flow.set('machineData', store);\n}\n\n// Distribuir a salidas:\n// 0=telemetry 1=status 2=heartbeat 3=alarm 4=tablet\nswitch(msg.msgType) {\n    case 'telemetry':  return [msg, null, null, null, null];\n    case 'status':     return [null, msg, null, null, null];\n    case 'heartbeat':  return [null, null, msg, null, null];\n    case 'alarm':      return [null, null, null, msg, null];\n    case 'event':      return [null, null, null, null, msg];\n    default:           return [null, null, null, null, null];\n}\n",
+        "outputs": 5,
+        "noerr": 0,
+        "x": 560,
+        "y": 200,
+        "wires": [
+            [
+                "b79928e9f2de7a7f"
+            ],
+            [
+                "c50dba8079195937"
+            ],
+            [
+                "5ae1f7b996946da2"
+            ],
+            [
+                "9b69f8271ea8a121"
+            ],
+            [
+                "1a0415b9e7972318"
+            ]
+        ]
+    },
+    {
+        "id": "b79928e9f2de7a7f",
+        "type": "function",
+        "z": "cb172369d961f4cd",
+        "name": "Telemetry Handler",
+        "func": "\n// Normalizar payload\nconst d = msg.payload || {};\n// Guardar en flow context por máquina\nconst key = `tel_${msg.machineId}`;\nflow.set(key, {...d, _ts: msg.receivedAt});\n\n// Preparar INSERT telemetry\nmsg.query = `\n    INSERT INTO fabrica.telemetry (op_codigo, sn, ts, data)\n    VALUES ($1, $2, NOW(), $3::jsonb)\n`;\nmsg.params = [\n    msg.machineId,\n    d.sn || '',\n    JSON.stringify(d)\n];\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 780,
+        "y": 120,
+        "wires": [
+            [
+                "85680aff123cab93"
+            ]
+        ]
+    },
+    {
+        "id": "0de6b1e4ff5b8eab",
+        "type": "function",
+        "z": "cb172369d961f4cd",
+        "name": "Formatear para Dashboard",
+        "func": "\n// Recuperar último telemetry de cada máquina para el dashboard\nconst machines = ['OP003','OP005','OP006','OP009'];\nconst store = flow.get('machineData') || {};\nconst out = {};\nmachines.forEach(m => {\n    const tel = store[m] && store[m]['telemetry'];\n    out[m] = tel ? tel.payload : null;\n});\n\n// Enviar a cada panel específico\nconst d = msg.payload || {};   // telemetry de la máquina que acaba de llegar\nmsg.payload = d;\nmsg.topic   = msg.machineId;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 1280,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c50dba8079195937",
+        "type": "function",
+        "z": "cb172369d961f4cd",
+        "name": "Status Handler",
+        "func": "\nconst d = msg.payload || {};\nflow.set(`status_${msg.machineId}`, {...d, _ts: msg.receivedAt});\n// No insertamos status en PG (solo telemetry y operation_logs)\n// Propagar al dashboard\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 780,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5ae1f7b996946da2",
+        "type": "function",
+        "z": "cb172369d961f4cd",
+        "name": "Heartbeat Handler",
+        "func": "\nconst d = msg.payload || {};\n// Watchdog: guardar timestamp por máquina\nconst hbStore = flow.get('heartbeats') || {};\nhbStore[msg.machineId] = {\n    ts: msg.receivedAt,\n    ip: d.ip || '-',\n    rssi: d.rssi || 0,\n    uptime_s: d.uptime_s || 0,\n    state: d.state || '-',\n    heap: d.heap || 0,\n    machine: msg.machineId\n};\nflow.set('heartbeats', hbStore);\n\n// Formatear para tabla dashboard\nconst rows = Object.values(hbStore).map(h => ({\n    Máquina: h.machine,\n    Estado: h.state,\n    IP: h.ip,\n    RSSI: h.rssi + ' dBm',\n    Uptime: Math.floor(h.uptime_s/60) + ' min',\n    'Heap libre': h.heap + ' B',\n    'Último HB': new Date(h.ts).toLocaleTimeString('es-ES')\n}));\nmsg.payload = rows;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 780,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9b69f8271ea8a121",
+        "type": "function",
+        "z": "cb172369d961f4cd",
+        "name": "Alarm Handler",
+        "func": "\nconst d = msg.payload || {};\n// Guardar en PG\nmsg.query = `\n    INSERT INTO fabrica.alertas (origen, nivel, codigo, mensaje)\n    VALUES ($1, $2, $3, $4)\n    RETURNING id;\n`;\nmsg.params = [\n    d.origen || msg.machineId || 'UNKNOWN',\n    d.nivel  || 'CRIT',\n    d.code   || d.codigo || 'ALARM',\n    d.msg    || d.mensaje || JSON.stringify(d)\n];\n\n// Actualizar lista de alarmas en context\nconst alarms = flow.get('activeAlarms') || [];\nalarms.unshift({\n    Máquina: d.origen || msg.machineId,\n    Nivel: d.nivel || 'CRIT',\n    Código: d.code || '-',\n    Mensaje: d.msg || '-',\n    SN: d.sn || '-',\n    Hora: new Date().toLocaleTimeString('es-ES')\n});\n// Mantener solo últimas 50\nif (alarms.length > 50) alarms.length = 50;\nflow.set('activeAlarms', alarms);\n\nmsg._alarms = alarms;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 780,
+        "y": 360,
+        "wires": [
+            [
+                "ceebdef7c3096c39"
+            ]
+        ]
+    },
+    {
+        "id": "1a0415b9e7972318",
+        "type": "function",
+        "z": "cb172369d961f4cd",
+        "name": "Tablet Event Handler",
+        "func": "\n// Eventos desde el dashboard para OP001,002,004,007,008,011\nconst d = msg.payload || {};\nd.op_codigo = msg.machineId || d.op_codigo;\nmsg.payload = d;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 780,
+        "y": 440,
+        "wires": [
+            [
+                "d0ebed15048d0163"
+            ]
+        ]
+    },
+    {
+        "id": "d0ebed15048d0163",
+        "type": "subflow:5388fa6269bbb5cb",
+        "z": "cb172369d961f4cd",
+        "name": "Guardar Op. Manual",
+        "x": 980,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "85680aff123cab93",
+        "type": "postgresql",
+        "z": "cb172369d961f4cd",
+        "name": "INSERT telemetry",
+        "query": "",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 980,
+        "y": 120,
+        "wires": [
+            [
+                "0de6b1e4ff5b8eab"
+            ]
+        ]
+    },
+    {
+        "id": "ceebdef7c3096c39",
+        "type": "postgresql",
+        "z": "cb172369d961f4cd",
+        "name": "INSERT alertas",
+        "query": "",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 980,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "79ca5413a5b729d4",
+        "type": "ui_text_input",
+        "z": "a60c26332f7676e6",
+        "name": "Referencia (R-X-YYYY_ZZ)",
+        "label": "Referencia (R-C-0001_01)",
+        "tooltip": "",
+        "group": "db3eb66c1be84b96",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b43322932e25d27e",
+        "type": "ui_text_input",
+        "z": "a60c26332f7676e6",
+        "name": "Material Inyección (M-X-YYY)",
+        "label": "Material inyección (M-S-001)",
+        "tooltip": "",
+        "group": "db3eb66c1be84b96",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e018e1d533812b24",
+        "type": "ui_text_input",
+        "z": "a60c26332f7676e6",
+        "name": "Operario",
+        "label": "Código operario",
+        "tooltip": "",
+        "group": "db3eb66c1be84b96",
+        "order": 3,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "aff1b91f2207bd51",
+        "type": "ui_text_input",
+        "z": "a60c26332f7676e6",
+        "name": "kg ABS",
+        "label": "kg ABS impresión",
+        "tooltip": "",
+        "group": "db3eb66c1be84b96",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8dc5ed78142099fe",
+        "type": "ui_text_input",
+        "z": "a60c26332f7676e6",
+        "name": "kg PLA",
+        "label": "kg PLA soporte",
+        "tooltip": "",
+        "group": "db3eb66c1be84b96",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "59aacefd2f77710f",
+        "type": "ui_text_input",
+        "z": "a60c26332f7676e6",
+        "name": "Observaciones",
+        "label": "Observaciones",
+        "tooltip": "",
+        "group": "db3eb66c1be84b96",
+        "order": 6,
+        "width": 12,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7bbaeb859d3f0aa8",
+        "type": "ui_button",
+        "z": "a60c26332f7676e6",
+        "name": "Crear Orden",
+        "group": "db3eb66c1be84b96",
+        "order": 7,
+        "width": 4,
+        "height": 1,
+        "label": "✅ Crear Orden",
+        "color": "white",
+        "bgcolor": "#2ecc71",
+        "x": 120,
+        "y": 360,
+        "wires": [
+            [
+                "b61cae34b7303f06"
+            ]
+        ]
+    },
+    {
+        "id": "b61cae34b7303f06",
+        "type": "function",
+        "z": "a60c26332f7676e6",
+        "name": "Preparar INSERT work_order",
+        "func": "\n// Generar SN: timestamp + millis\nconst now = new Date();\nconst sn = now.toISOString().replace(/[-T:.Z]/g,'').slice(0,17);\n\nconst ctx = flow.get('ordForm') || {};\nmsg.query = `\n    INSERT INTO fabrica.work_orders (sn, estado, obs)\n    VALUES ($1, 'ABIERTA', $2)\n    ON CONFLICT (sn) DO NOTHING\n    RETURNING sn;\n`;\nmsg.params = [sn, ctx.obs || ''];\nmsg._sn = sn;\nflow.set('currentSN', sn);\nnode.status({fill:'blue', shape:'dot', text:`SN: ${sn}`});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 360,
+        "wires": [
+            [
+                "0dc55e6757b164d3"
+            ]
+        ]
+    },
+    {
+        "id": "2f860e31d77f0163",
+        "type": "inject",
+        "z": "a60c26332f7676e6",
+        "name": "Auto-cargar órdenes",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 2,
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 480,
+        "wires": [
+            [
+                "4f3194c8272b53bd"
+            ]
+        ]
+    },
+    {
+        "id": "1adc6ddefd435741",
+        "type": "function",
+        "z": "a60c26332f7676e6",
+        "name": "Formatear tabla órdenes",
+        "func": "\n// Si viene de INSERT, relanzar SELECT\nif (msg.payload && !Array.isArray(msg.payload)) {\n    // INSERT OK, recargar tabla\n    return null; // el inject periódico lo actualizará\n}\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\nmsg.payload = rows.map(r => ({\n    SN:         r.sn,\n    Referencia: r.referencia || '-',\n    Material:   r.material   || '-',\n    Estado:     r.estado,\n    'Última OP': r.ultima_op || '-',\n    Creada:     r.creada ? r.creada.slice(0,16).replace('T',' ') : '-',\n    Obs:        r.obs || ''\n}));\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 630,
+        "y": 480,
+        "wires": [
+            [
+                "5f58d056606c526c"
+            ]
+        ]
+    },
+    {
+        "id": "5f58d056606c526c",
+        "type": "ui_table",
+        "z": "a60c26332f7676e6",
+        "group": "81213ae8628d4c0e",
+        "name": "Tabla Órdenes",
+        "order": 1,
+        "width": 24,
+        "height": 8,
+        "outputs": 0,
+        "x": 840,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "2795346973d5da9c",
+        "type": "mqtt out",
+        "z": "a60c26332f7676e6",
+        "name": "EMERG OP003",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "broker": "a2d8b74d0402487b",
+        "x": 620,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "da88c045f645d9e1",
+        "type": "function",
+        "z": "a60c26332f7676e6",
+        "name": "_unused_global_emerg",
+        "func": "return null;",
+        "outputs": 0,
+        "x": 620,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "5bd3150c1acbea52",
+        "type": "mqtt out",
+        "z": "a60c26332f7676e6",
+        "name": "EMERG OP006",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "broker": "a2d8b74d0402487b",
+        "x": 620,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "c4356c0100eee14d",
+        "type": "function",
+        "z": "a60c26332f7676e6",
+        "name": "_unused_global_emerg",
+        "func": "return null;",
+        "outputs": 0,
+        "x": 620,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "ab339c62e74be285",
+        "type": "function",
+        "z": "a60c26332f7676e6",
+        "name": "Distribuir telemetría a tabs",
+        "func": "\n// Distribuir según machineId a la salida correcta\nswitch(msg.machineId || msg.topic) {\n    case 'OP003': return [msg, null, null, null];\n    case 'OP005': return [null, msg, null, null];\n    case 'OP006': return [null, null, msg, null];\n    case 'OP009': return [null, null, null, msg];\n    default:      return [msg,  null, null, null];\n}\n",
+        "outputs": 4,
+        "noerr": 0,
+        "x": 210,
+        "y": 60,
+        "wires": [
+            [],
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "0dc55e6757b164d3",
+        "type": "postgresql",
+        "z": "a60c26332f7676e6",
+        "name": "INSERT work_orders",
+        "query": "",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 620,
+        "y": 360,
+        "wires": [
+            [
+                "1adc6ddefd435741"
+            ]
+        ]
+    },
+    {
+        "id": "4f3194c8272b53bd",
+        "type": "postgresql",
+        "z": "a60c26332f7676e6",
+        "name": "SELECT órdenes recientes",
+        "query": "\nSELECT wo.sn,\n       r.codigo  AS referencia,\n       m.codigo  AS material,\n       wo.estado,\n       wo.created_at::text AS creada,\n       (SELECT op_codigo FROM fabrica.operation_logs\n        WHERE sn=wo.sn ORDER BY inicio DESC LIMIT 1) AS ultima_op,\n       wo.obs\nFROM fabrica.work_orders wo\nLEFT JOIN fabrica.referencias r ON r.id = wo.referencia_id\nLEFT JOIN fabrica.materiales  m ON m.id = wo.mat_inyeccion_id\nORDER BY wo.created_at DESC\nLIMIT 100;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 100,
+        "outputs": 1,
+        "x": 360,
+        "y": 480,
+        "wires": [
+            [
+                "1adc6ddefd435741"
+            ]
+        ]
+    },
+    {
+        "id": "2f93240828b9f91d",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "Formatear tel OP003 para dashboard",
+        "func": "\nconst d = msg.payload || {};\n\n// Texto estado\nnode.send([\n    {payload: d.estado || '-'},              // 0 → state text\n    {payload: `${d.ciclo_actual||0}/${d.ciclo_total||0}`}, // 1 → ciclo\n    {payload: d.sn || '-'},                  // 2 → SN\n    {payload: d.bomba_pct || 0},             // 3 → gauge bomba\n    {payload: d.aire_on ? 1 : 0},            // 4 → LED aire\n    {payload: d.us_on   ? 1 : 0},            // 5 → LED US\n    {payload: d.naoh_kg_acum || 0},          // 6 → gauge NaOH\n    {payload: (d.valvulas||[])[0] ? 1 : 0},  // 7 → LED V1\n    {payload: (d.valvulas||[])[1] ? 1 : 0},  // 8 → LED V2\n    {payload: (d.valvulas||[])[2] ? 1 : 0},  // 9 → LED V3\n    {payload: (d.valvulas||[])[3] ? 1 : 0}   // 10 → LED V4\n]);\n",
+        "outputs": 11,
+        "noerr": 0,
+        "x": 420,
+        "y": 80,
+        "wires": [
+            [
+                "ecf35e6ef5d8b407"
+            ],
+            [
+                "ba8e72680b65e1bf"
+            ],
+            [
+                "cd1062dd68f60e63"
+            ],
+            [
+                "9e692539b115ade2"
+            ],
+            [
+                "4691a7b63e731866"
+            ],
+            [
+                "defc22f0265f4aba"
+            ],
+            [
+                "718bd7ce3d859a60"
+            ],
+            [
+                "7fbb5f7e2f0be4e7"
+            ],
+            [
+                "3803b8f07c17fee5"
+            ],
+            [
+                "4bb69da4df4cb87b"
+            ],
+            [
+                "02c654ec3ce548f4"
+            ]
+        ]
+    },
+    {
+        "id": "ecf35e6ef5d8b407",
+        "type": "ui_text",
+        "z": "aa1dd411b2b73cea",
+        "group": "c5f420ca550e4867",
+        "order": 1,
+        "width": 4,
+        "height": 1,
+        "name": "Estado",
+        "label": "Estado máquina",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 700,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ba8e72680b65e1bf",
+        "type": "ui_text",
+        "z": "aa1dd411b2b73cea",
+        "group": "c5f420ca550e4867",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "name": "Ciclo",
+        "label": "Ciclo",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 700,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "cd1062dd68f60e63",
+        "type": "ui_text",
+        "z": "aa1dd411b2b73cea",
+        "group": "c5f420ca550e4867",
+        "order": 3,
+        "width": 5,
+        "height": 1,
+        "name": "SN",
+        "label": "SN en proceso",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 700,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "9e692539b115ade2",
+        "type": "ui_gauge",
+        "z": "aa1dd411b2b73cea",
+        "name": "Bomba %",
+        "group": "c5f420ca550e4867",
+        "order": 4,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Bomba %",
+        "label": "Bomba",
+        "min": "0",
+        "max": "100",
+        "seg1": "",
+        "seg2": "",
+        "x": 700,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "718bd7ce3d859a60",
+        "type": "ui_gauge",
+        "z": "aa1dd411b2b73cea",
+        "name": "NaOH Acum kg",
+        "group": "c5f420ca550e4867",
+        "order": 5,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "NaOH kg",
+        "label": "NaOH acum (kg)",
+        "min": "0",
+        "max": "5",
+        "x": 700,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "448fde975b75d8ae",
+        "type": "ui_text_input",
+        "z": "aa1dd411b2b73cea",
+        "name": "SN",
+        "label": "Serial Number (SN)",
+        "tooltip": "",
+        "group": "e862af67458e40e0",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce9d1e156b761ee9",
+        "type": "ui_text_input",
+        "z": "aa1dd411b2b73cea",
+        "name": "kg PLA",
+        "label": "kg PLA pieza",
+        "tooltip": "",
+        "group": "e862af67458e40e0",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b0586f87b4e04c74",
+        "type": "ui_button",
+        "z": "aa1dd411b2b73cea",
+        "name": "▶ START",
+        "group": "e862af67458e40e0",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "label": "▶ START",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 680,
+        "wires": [
+            [
+                "fb6cf7918c444bbd"
+            ]
+        ]
+    },
+    {
+        "id": "fb6cf7918c444bbd",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "CMD OP003 ▶ START",
+        "func": "\nconst sn  = flow.get('op003_sn') || '';\nconst pla = flow.get('op003_pla') || 0;\nconst cmd = 'start';\nmsg.machineId = 'OP003';\nmsg.cmdType   = cmd === 'start' ? 'start' :\n                cmd === 'stop'  ? 'stop'  :\n                cmd === 'emergency' ? 'emergency' : 'fase';\nif (cmd === 'start') {\n    msg.payload = JSON.stringify({sn, pla_kg: parseFloat(pla), op:'OP003'});\n} else {\n    msg.payload = cmd.toUpperCase();\n}\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "944829d9c1987c51",
+        "type": "ui_button",
+        "z": "aa1dd411b2b73cea",
+        "name": "⏹ STOP",
+        "group": "e862af67458e40e0",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "label": "⏹ STOP",
+        "color": "white",
+        "bgcolor": "#e67e22",
+        "x": 120,
+        "y": 720,
+        "wires": [
+            [
+                "fb1daf3d68a9e295"
+            ]
+        ]
+    },
+    {
+        "id": "fb1daf3d68a9e295",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "CMD OP003 ⏹ STOP",
+        "func": "\nconst sn  = flow.get('op003_sn') || '';\nconst pla = flow.get('op003_pla') || 0;\nconst cmd = 'stop';\nmsg.machineId = 'OP003';\nmsg.cmdType   = cmd === 'start' ? 'start' :\n                cmd === 'stop'  ? 'stop'  :\n                cmd === 'emergency' ? 'emergency' : 'fase';\nif (cmd === 'start') {\n    msg.payload = JSON.stringify({sn, pla_kg: parseFloat(pla), op:'OP003'});\n} else {\n    msg.payload = cmd.toUpperCase();\n}\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "61a8893dab14f48c",
+        "type": "ui_button",
+        "z": "aa1dd411b2b73cea",
+        "name": "🚨 EMERGENCY",
+        "group": "e862af67458e40e0",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "label": "🚨 EMERGENCY",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 120,
+        "y": 760,
+        "wires": [
+            [
+                "1a2a27ef58a3245c"
+            ]
+        ]
+    },
+    {
+        "id": "1a2a27ef58a3245c",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "CMD OP003 🚨 EMERGENCY",
+        "func": "\nmsg.topic   = 'fabrica/maquinas/OP003/cmd/emergency';\nmsg.payload = 'EMERGENCY';\nmsg.qos     = 1;\nmsg.retain  = false;\nnode.warn('⚠️ EMERGENCY OP003 activada desde dashboard');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0e4bc7c4b6ac93b1",
+        "type": "ui_button",
+        "z": "aa1dd411b2b73cea",
+        "name": "➡ Fase OK",
+        "group": "e862af67458e40e0",
+        "order": 6,
+        "width": 6,
+        "height": 1,
+        "label": "➡ Fase OK",
+        "color": "white",
+        "bgcolor": "#2980b9",
+        "x": 120,
+        "y": 800,
+        "wires": [
+            [
+                "715c2abac134b081"
+            ]
+        ]
+    },
+    {
+        "id": "715c2abac134b081",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "CMD OP003 ➡ Fase OK",
+        "func": "\nconst sn  = flow.get('op003_sn') || '';\nconst pla = flow.get('op003_pla') || 0;\nconst cmd = 'fase';\nmsg.machineId = 'OP003';\nmsg.cmdType   = cmd === 'start' ? 'start' :\n                cmd === 'stop'  ? 'stop'  :\n                cmd === 'emergency' ? 'emergency' : 'fase';\nif (cmd === 'start') {\n    msg.payload = JSON.stringify({sn, pla_kg: parseFloat(pla), op:'OP003'});\n} else {\n    msg.payload = cmd.toUpperCase();\n}\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4474affcd84b24dc",
+        "type": "inject",
+        "z": "aa1dd411b2b73cea",
+        "name": "Cargar receta OP003",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "once": true,
+        "onceDelay": 3,
+        "payload": "OP003",
+        "payloadType": "str",
+        "x": 120,
+        "y": 960,
+        "wires": [
+            [
+                "f645bf10dd43351d"
+            ]
+        ]
+    },
+    {
+        "id": "4e1b8193213063d6",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "Formatear receta para ui-table",
+        "func": "\nconst rows = msg.payload;\nif (!rows || !rows.length) {\n    // Receta por defecto si no hay en BD\n    msg.payload = [\n        {ciclo:1, tipo:'DISOLUCION', t_bombeo_s:30, bomba_pct:80,\n         t_aire_s:10, t_us_s:20, desc:'Ciclo suave'},\n        {ciclo:2, tipo:'DISOLUCION', t_bombeo_s:45, bomba_pct:60,\n         t_aire_s:15, t_us_s:30, desc:'Ciclo intenso'},\n        {ciclo:3, tipo:'DISOLUCION', t_bombeo_s:30, bomba_pct:100,\n         t_aire_s:5,  t_us_s:20, desc:'Ciclo final'}\n    ];\n} else {\n    const params = rows[0].params_json || {};\n    msg.payload = (params.ciclos || []).map((c,i) => ({\n        ciclo:      i+1,\n        tipo:       c.tipo       || 'DISOLUCION',\n        t_bombeo_s: c.t_bombeo_s || 0,\n        bomba_pct:  c.bomba_pct  || 0,\n        t_aire_s:   c.t_aire_s   || 0,\n        t_us_s:     c.t_us_s     || 0,\n        desc:       c.desc       || ''\n    }));\n}\nflow.set('op003_receta_rows', msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 540,
+        "y": 960,
+        "wires": [
+            [
+                "376415b3ec77d7df"
+            ]
+        ]
+    },
+    {
+        "id": "376415b3ec77d7df",
+        "type": "ui_table",
+        "z": "aa1dd411b2b73cea",
+        "group": "1d99b1a2383d4f73",
+        "name": "Receta OP003 Editable",
+        "order": 1,
+        "width": 24,
+        "height": 6,
+        "columns": [
+            {
+                "title": "#",
+                "key": "ciclo",
+                "width": "40px",
+                "align": "center",
+                "type": "num"
+            },
+            {
+                "title": "Tipo",
+                "key": "tipo",
+                "width": "120px",
+                "align": "left",
+                "type": "text"
+            },
+            {
+                "title": "T.Bombeo(s)",
+                "key": "t_bombeo_s",
+                "width": "100px",
+                "type": "num"
+            },
+            {
+                "title": "Bomba(%)",
+                "key": "bomba_pct",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "T.Aire(s)",
+                "key": "t_aire_s",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "T.US(s)",
+                "key": "t_us_s",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "Descripción",
+                "key": "desc",
+                "width": "180px",
+                "type": "text"
+            }
+        ],
+        "outputs": 1,
+        "x": 760,
+        "y": 960,
+        "wires": [
+            [
+                "63f300533a44455b"
+            ]
+        ]
+    },
+    {
+        "id": "683f615887dba072",
+        "type": "ui_text_input",
+        "z": "aa1dd411b2b73cea",
+        "name": "NaOH kg máx",
+        "label": "NaOH kg máx por baño",
+        "tooltip": "",
+        "group": "1d99b1a2383d4f73",
+        "order": 2,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 1020,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6f84a367c1c51593",
+        "type": "ui_text_input",
+        "z": "aa1dd411b2b73cea",
+        "name": "Nº Válvulas",
+        "label": "Nº válvulas a usar (1-4)",
+        "tooltip": "",
+        "group": "1d99b1a2383d4f73",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 1060,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "90ad740ab582a36f",
+        "type": "ui_button",
+        "z": "aa1dd411b2b73cea",
+        "name": "Guardar Receta OP003",
+        "group": "1d99b1a2383d4f73",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "label": "💾 Guardar Versión Nueva",
+        "color": "white",
+        "bgcolor": "#8e44ad",
+        "x": 120,
+        "y": 1100,
+        "wires": [
+            [
+                "63f300533a44455b"
+            ]
+        ]
+    },
+    {
+        "id": "63f300533a44455b",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "Construir objeto receta OP003",
+        "func": "\n// Si viene de la tabla (edición fila) o del botón guardar\nconst rows = flow.get('op003_receta_rows') || [];\n// Si msg.payload es un array (desde tabla), actualizar\nif (Array.isArray(msg.payload)) {\n    flow.set('op003_receta_rows', msg.payload);\n}\nconst finalRows = flow.get('op003_receta_rows') || rows;\n\nconst receta = {\n    op_codigo:    'OP003',\n    receta_id:    'RP-OP003_' + new Date().getFullYear().toString().slice(-2),\n    descripcion:  'Disolucion soportes NaOH',\n    naoh_kg_max:  parseFloat(flow.get('op003_naoh_max') || 0.08),\n    num_valvulas: parseInt(flow.get('op003_num_valvulas') || 4),\n    repeticiones: 1,\n    change_reason: 'Actualización desde dashboard',\n    ciclos: finalRows.map(r => ({\n        tipo:       r.tipo       || 'DISOLUCION',\n        t_bombeo_s: Number(r.t_bombeo_s) || 0,\n        bomba_pct:  Number(r.bomba_pct)  || 0,\n        t_aire_s:   Number(r.t_aire_s)   || 0,\n        t_us_s:     Number(r.t_us_s)     || 0,\n        desc:       r.desc || ''\n    }))\n};\nmsg.payload = receta;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 540,
+        "y": 1100,
+        "wires": [
+            [
+                "e0c40566c36f1ff4"
+            ]
+        ]
+    },
+    {
+        "id": "e0c40566c36f1ff4",
+        "type": "subflow:64abd0eccdf7299e",
+        "z": "aa1dd411b2b73cea",
+        "name": "Versionar Receta OP003",
+        "x": 780,
+        "y": 1100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "25cba17e8e59618a",
+        "type": "ui_text_input",
+        "z": "aa1dd411b2b73cea",
+        "name": "Obs OP003",
+        "label": "Observaciones",
+        "tooltip": "",
+        "group": "e862af67458e40e0",
+        "order": 10,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6843fc4b3f04ea34",
+        "type": "ui_button",
+        "z": "aa1dd411b2b73cea",
+        "name": "OK",
+        "group": "e862af67458e40e0",
+        "order": 11,
+        "width": 3,
+        "height": 1,
+        "label": "✅ OK",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 920,
+        "wires": [
+            [
+                "c8716623d9fd97b1"
+            ]
+        ]
+    },
+    {
+        "id": "dbab10486e2ba781",
+        "type": "ui_button",
+        "z": "aa1dd411b2b73cea",
+        "name": "NOK",
+        "group": "e862af67458e40e0",
+        "order": 12,
+        "width": 3,
+        "height": 1,
+        "label": "❌ NOK",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 340,
+        "y": 920,
+        "wires": [
+            [
+                "c8716623d9fd97b1"
+            ]
+        ]
+    },
+    {
+        "id": "c8716623d9fd97b1",
+        "type": "function",
+        "z": "aa1dd411b2b73cea",
+        "name": "Preparar registro OK/NOK OP003",
+        "func": "\nconst isOK = msg.payload !== false &&\n             !String(msg.topic||'').includes('NOK');\n// Distinguir botón OK vs NOK por el label\nconst btn = msg._srcId || '';\nconst ok  = btn.includes('NOK') ? false : true;\nmsg.payload = {\n    sn:       flow.get('currentSN') || flow.get('op003_sn') || '-',\n    op_codigo:'OP003',\n    ok:       ok,\n    obs:      flow.get('op003_obs') || '',\n    fin:      new Date().toISOString(),\n    receta_id: (flow.get('op003_receta_rows')||[]).length > 0\n               ? 'RP-OP003_active' : null\n};\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 920,
+        "wires": [
+            [
+                "b3483957d81c4c30"
+            ]
+        ]
+    },
+    {
+        "id": "b3483957d81c4c30",
+        "type": "subflow:5388fa6269bbb5cb",
+        "z": "aa1dd411b2b73cea",
+        "name": "Guardar Reg OP003",
+        "x": 780,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f645bf10dd43351d",
+        "type": "postgresql",
+        "z": "aa1dd411b2b73cea",
+        "name": "SELECT receta OP003",
+        "query": "\nSELECT rv.params_json\nFROM fabrica.recipe_versions rv\nJOIN fabrica.recipes r ON r.receta_id = rv.receta_id\nWHERE r.op_codigo = 'OP003' AND r.activa = true\n  AND rv.version = r.version_actual\nLIMIT 1;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 340,
+        "y": 960,
+        "wires": [
+            [
+                "4e1b8193213063d6"
+            ]
+        ]
+    },
+    {
+        "id": "4691a7b63e731866",
+        "type": "ui_led",
+        "z": "aa1dd411b2b73cea",
+        "order": 6,
+        "group": "c5f420ca550e4867",
+        "width": 2,
+        "height": 1,
+        "label": "Aire",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "LED Aire",
+        "x": 700,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "defc22f0265f4aba",
+        "type": "ui_led",
+        "z": "aa1dd411b2b73cea",
+        "order": 7,
+        "group": "c5f420ca550e4867",
+        "width": 2,
+        "height": 1,
+        "label": "US",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "LED US",
+        "x": 700,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "7fbb5f7e2f0be4e7",
+        "type": "ui_led",
+        "z": "aa1dd411b2b73cea",
+        "order": 8,
+        "group": "c5f420ca550e4867",
+        "width": 2,
+        "height": 1,
+        "label": "V1",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V1",
+        "x": 700,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "3803b8f07c17fee5",
+        "type": "ui_led",
+        "z": "aa1dd411b2b73cea",
+        "order": 9,
+        "group": "c5f420ca550e4867",
+        "width": 2,
+        "height": 1,
+        "label": "V2",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V2",
+        "x": 700,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "4bb69da4df4cb87b",
+        "type": "ui_led",
+        "z": "aa1dd411b2b73cea",
+        "order": 10,
+        "group": "c5f420ca550e4867",
+        "width": 2,
+        "height": 1,
+        "label": "V3",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V3",
+        "x": 700,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "02c654ec3ce548f4",
+        "type": "ui_led",
+        "z": "aa1dd411b2b73cea",
+        "order": 11,
+        "group": "c5f420ca550e4867",
+        "width": 2,
+        "height": 1,
+        "label": "V4",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V4",
+        "x": 700,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "1b25626a464a1c0a",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "Formatear tel OP006 dashboard",
+        "func": "\nconst d = msg.payload || {};\nnode.send([\n    {payload: d.estado    || '-'},\n    {payload: d.temp_actual != null ? parseFloat(d.temp_actual.toFixed(1)) : 0},\n    {payload: d.pid_out   != null ? parseFloat(d.pid_out.toFixed(1))   : 0},\n    {payload: `${d.ciclo_actual||0}/${d.ciclo_total||0}`},\n    {payload: d.op        || 'OP006'},\n    {payload: d.calefactor_on ? 1 : 0},\n    {payload: d.venturi_on    ? 1 : 0},\n    {payload: d.valv_purga_on ? 1 : 0}\n]);\n",
+        "outputs": 8,
+        "noerr": 0,
+        "x": 200,
+        "y": 100,
+        "wires": [
+            [
+                "4e4874093bae70c2"
+            ],
+            [
+                "ac95c486563cd817"
+            ],
+            [
+                "9df5a20af9dcbd26"
+            ],
+            [
+                "e756627e56ef6282"
+            ],
+            [
+                "d430b30625e855f0"
+            ],
+            [
+                "cdadad7c67ac7123"
+            ],
+            [
+                "2d3ab640bf347313"
+            ],
+            [
+                "c748ee4333aa498e"
+            ]
+        ]
+    },
+    {
+        "id": "4e4874093bae70c2",
+        "type": "ui_text",
+        "z": "2afc856ff71a6fbf",
+        "group": "0ae246ded5be4bb5",
+        "order": 1,
+        "width": 4,
+        "height": 1,
+        "name": "Estado OP006",
+        "label": "Estado",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "ac95c486563cd817",
+        "type": "ui_gauge",
+        "z": "2afc856ff71a6fbf",
+        "name": "Temperatura",
+        "group": "0ae246ded5be4bb5",
+        "order": 2,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "°C",
+        "label": "Temperatura (°C)",
+        "min": "0",
+        "max": "120",
+        "seg1": "40",
+        "seg2": "80",
+        "x": 500,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "9df5a20af9dcbd26",
+        "type": "ui_gauge",
+        "z": "2afc856ff71a6fbf",
+        "name": "PID Output",
+        "group": "0ae246ded5be4bb5",
+        "order": 3,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "PID%",
+        "label": "PID Out (%)",
+        "min": "0",
+        "max": "100",
+        "x": 500,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "e756627e56ef6282",
+        "type": "ui_text",
+        "z": "2afc856ff71a6fbf",
+        "group": "0ae246ded5be4bb5",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Ciclo OP006",
+        "label": "Ciclo",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "d430b30625e855f0",
+        "type": "ui_text",
+        "z": "2afc856ff71a6fbf",
+        "group": "0ae246ded5be4bb5",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "name": "Operación activa",
+        "label": "Operación",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "fe65e6e241e54469",
+        "type": "ui_text_input",
+        "z": "2afc856ff71a6fbf",
+        "name": "SN OP006",
+        "label": "SN pieza",
+        "tooltip": "",
+        "group": "e0a5895791804af2",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8331e6e89b5eda7b",
+        "type": "ui_dropdown",
+        "z": "2afc856ff71a6fbf",
+        "name": "Operación",
+        "label": "OP006 / OP010",
+        "group": "e0a5895791804af2",
+        "order": 2,
+        "width": 4,
+        "height": 1,
+        "options": [
+            {
+                "label": "OP006 - Secado",
+                "value": "OP006"
+            },
+            {
+                "label": "OP010 - Extracción Acetona",
+                "value": "OP010"
+            }
+        ],
+        "payload": "",
+        "topic": "",
+        "x": 120,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2d46094203597b95",
+        "type": "ui_text_input",
+        "z": "2afc856ff71a6fbf",
+        "name": "Setpoint PID",
+        "label": "Setpoint temperatura (°C)",
+        "tooltip": "",
+        "group": "e0a5895791804af2",
+        "order": 3,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c82815e2b0ee02d7",
+        "type": "ui_button",
+        "z": "2afc856ff71a6fbf",
+        "name": "▶ START",
+        "group": "e0a5895791804af2",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "label": "▶ START",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 600,
+        "wires": [
+            [
+                "e77e57bf96720258"
+            ]
+        ]
+    },
+    {
+        "id": "e77e57bf96720258",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "CMD OP006 ▶ START",
+        "func": "\nconst sn  = flow.get('op006_sn') || '';\nconst op  = flow.get('op006_op') || 'OP006';\nconst sp  = flow.get('op006_sp') || 65.0;\nmsg.machineId = 'OP006';\nmsg.cmdType   = 'start';\nif ('start' === 'start') {\n    msg.payload = JSON.stringify({sn, op});\n} else if ('start' === 'pid_setpoint') {\n    msg.payload = JSON.stringify({sp: parseFloat(sp)});\n} else {\n    msg.payload = 'START';\n}\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 600,
+        "wires": [
+            [
+                "de4496e4d22a0b6d"
+            ]
+        ]
+    },
+    {
+        "id": "de4496e4d22a0b6d",
+        "type": "subflow:2f3ed58423672343",
+        "z": "2afc856ff71a6fbf",
+        "name": "Send start OP006",
+        "x": 560,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ac853d4a49fd327a",
+        "type": "ui_button",
+        "z": "2afc856ff71a6fbf",
+        "name": "⏹ STOP",
+        "group": "e0a5895791804af2",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "label": "⏹ STOP",
+        "color": "white",
+        "bgcolor": "#e67e22",
+        "x": 120,
+        "y": 640,
+        "wires": [
+            [
+                "4dd6feda897a41c7"
+            ]
+        ]
+    },
+    {
+        "id": "4dd6feda897a41c7",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "CMD OP006 ⏹ STOP",
+        "func": "\nconst sn  = flow.get('op006_sn') || '';\nconst op  = flow.get('op006_op') || 'OP006';\nconst sp  = flow.get('op006_sp') || 65.0;\nmsg.machineId = 'OP006';\nmsg.cmdType   = 'stop';\nif ('stop' === 'start') {\n    msg.payload = JSON.stringify({sn, op});\n} else if ('stop' === 'pid_setpoint') {\n    msg.payload = JSON.stringify({sp: parseFloat(sp)});\n} else {\n    msg.payload = 'STOP';\n}\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 640,
+        "wires": [
+            [
+                "1cf76b679334b16f"
+            ]
+        ]
+    },
+    {
+        "id": "1cf76b679334b16f",
+        "type": "subflow:2f3ed58423672343",
+        "z": "2afc856ff71a6fbf",
+        "name": "Send stop OP006",
+        "x": 560,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce3fa4f91c0770c3",
+        "type": "ui_button",
+        "z": "2afc856ff71a6fbf",
+        "name": "🚨 EMERGENCY",
+        "group": "e0a5895791804af2",
+        "order": 6,
+        "width": 6,
+        "height": 1,
+        "label": "🚨 EMERGENCY",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 120,
+        "y": 680,
+        "wires": [
+            [
+                "96eb9bf4a37f8bf1"
+            ]
+        ]
+    },
+    {
+        "id": "96eb9bf4a37f8bf1",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "CMD OP006 🚨 EMERGENCY",
+        "func": "\nmsg.topic   = 'fabrica/maquinas/OP006/cmd/emergency';\nmsg.payload = 'EMERGENCY';\nmsg.qos     = 1;\nmsg.retain  = false;\nnode.warn('⚠️ EMERGENCY OP006 activada desde dashboard');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 680,
+        "wires": [
+            [
+                "c6e2b1bf90557d1f"
+            ]
+        ]
+    },
+    {
+        "id": "c6e2b1bf90557d1f",
+        "type": "subflow:2f3ed58423672343",
+        "z": "2afc856ff71a6fbf",
+        "name": "Send emergency OP006",
+        "x": 560,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3ab65693daad70b0",
+        "type": "ui_button",
+        "z": "2afc856ff71a6fbf",
+        "name": "🌡 Set SP PID",
+        "group": "e0a5895791804af2",
+        "order": 7,
+        "width": 6,
+        "height": 1,
+        "label": "🌡 Set SP PID",
+        "color": "white",
+        "bgcolor": "#2980b9",
+        "x": 120,
+        "y": 720,
+        "wires": [
+            [
+                "43e607b06a26dc26"
+            ]
+        ]
+    },
+    {
+        "id": "43e607b06a26dc26",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "CMD OP006 🌡 Set SP PID",
+        "func": "\nconst sn  = flow.get('op006_sn') || '';\nconst op  = flow.get('op006_op') || 'OP006';\nconst sp  = flow.get('op006_sp') || 65.0;\nmsg.machineId = 'OP006';\nmsg.cmdType   = 'pid_setpoint';\nif ('pid_setpoint' === 'start') {\n    msg.payload = JSON.stringify({sn, op});\n} else if ('pid_setpoint' === 'pid_setpoint') {\n    msg.payload = JSON.stringify({sp: parseFloat(sp)});\n} else {\n    msg.payload = 'PID_SETPOINT';\n}\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 720,
+        "wires": [
+            [
+                "1a7faf391aff3644"
+            ]
+        ]
+    },
+    {
+        "id": "1a7faf391aff3644",
+        "type": "subflow:2f3ed58423672343",
+        "z": "2afc856ff71a6fbf",
+        "name": "Send pid_setpoint OP006",
+        "x": 560,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "765058540dad8eed",
+        "type": "inject",
+        "z": "2afc856ff71a6fbf",
+        "name": "Cargar receta OP006",
+        "repeat": "",
+        "once": true,
+        "onceDelay": 3,
+        "payload": "OP006",
+        "payloadType": "str",
+        "x": 120,
+        "y": 860,
+        "wires": [
+            [
+                "298fde89c54abff1"
+            ]
+        ]
+    },
+    {
+        "id": "a12a8a95bdd7b5d5",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "Formatear receta OP006 para tabla",
+        "func": "\nconst rows = msg.payload;\nif (!rows || !rows.length) {\n    msg.payload = [\n        {ciclo:1,tipo:'PURGA',      n_pulsos:10, t_purga_ms:500,  temp_sp:0,   t_calor_s:0,  t_venturi_s:0,  t_vacio_s:0},\n        {ciclo:2,tipo:'CALENTAMIENTO',n_pulsos:0,t_purga_ms:0,   temp_sp:65,  t_calor_s:900,t_venturi_s:0,  t_vacio_s:0},\n        {ciclo:3,tipo:'VACIO',      n_pulsos:0,  t_purga_ms:0,   temp_sp:0,   t_calor_s:0,  t_venturi_s:120,t_vacio_s:600}\n    ];\n} else {\n    const p = rows[0].params_json || {};\n    msg.payload = (p.ciclos || []).map((c,i) => ({\n        ciclo:       i+1,\n        tipo:        c.tipo        || '-',\n        n_pulsos:    c.n_pulsos    || 0,\n        t_purga_ms:  c.t_purga_ms  || 0,\n        temp_sp:     c.temp_sp     || 0,\n        t_calor_s:   c.t_calor_s   || 0,\n        t_venturi_s: c.t_venturi_s || 0,\n        t_vacio_s:   c.t_vacio_s   || 0\n    }));\n}\nflow.set('op006_receta_rows', msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 540,
+        "y": 860,
+        "wires": [
+            [
+                "9755d36200748243"
+            ]
+        ]
+    },
+    {
+        "id": "9755d36200748243",
+        "type": "ui_table",
+        "z": "2afc856ff71a6fbf",
+        "group": "830dd18c1068476c",
+        "name": "Receta OP006 Editable",
+        "order": 1,
+        "width": 24,
+        "height": 5,
+        "columns": [
+            {
+                "title": "#",
+                "key": "ciclo",
+                "width": "40px",
+                "type": "num"
+            },
+            {
+                "title": "Fase",
+                "key": "tipo",
+                "width": "140px",
+                "type": "text"
+            },
+            {
+                "title": "N Pulsos",
+                "key": "n_pulsos",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "T Purga(ms)",
+                "key": "t_purga_ms",
+                "width": "100px",
+                "type": "num"
+            },
+            {
+                "title": "SP Temp(°C)",
+                "key": "temp_sp",
+                "width": "100px",
+                "type": "num"
+            },
+            {
+                "title": "T Calor(s)",
+                "key": "t_calor_s",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "T Venturi(s)",
+                "key": "t_venturi_s",
+                "width": "100px",
+                "type": "num"
+            },
+            {
+                "title": "T Vacío(s)",
+                "key": "t_vacio_s",
+                "width": "90px",
+                "type": "num"
+            }
+        ],
+        "outputs": 1,
+        "x": 760,
+        "y": 860,
+        "wires": [
+            [
+                "bfca2fa39d66d379"
+            ]
+        ]
+    },
+    {
+        "id": "03185ea2babdb2ea",
+        "type": "ui_button",
+        "z": "2afc856ff71a6fbf",
+        "name": "Guardar Receta OP006",
+        "group": "830dd18c1068476c",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "label": "💾 Guardar Versión Nueva",
+        "color": "white",
+        "bgcolor": "#8e44ad",
+        "x": 120,
+        "y": 960,
+        "wires": [
+            [
+                "bfca2fa39d66d379"
+            ]
+        ]
+    },
+    {
+        "id": "bfca2fa39d66d379",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "Construir receta OP006",
+        "func": "\nif (Array.isArray(msg.payload)) {\n    flow.set('op006_receta_rows', msg.payload);\n}\nconst finalRows = flow.get('op006_receta_rows') || [];\nconst opActiva  = flow.get('op006_op') || 'OP006';\nconst receta = {\n    op_codigo:    opActiva,\n    receta_id:    `RP-${opActiva}_` + new Date().getFullYear().toString().slice(-2),\n    descripcion:  opActiva === 'OP006' ? 'Secado molde' : 'Extracción acetona',\n    repeticiones: 3,\n    change_reason: 'Actualización desde dashboard',\n    ciclos: finalRows.map(r => ({\n        tipo:        r.tipo        || 'PURGA',\n        n_pulsos:    Number(r.n_pulsos)    || 0,\n        t_purga_ms:  Number(r.t_purga_ms)  || 0,\n        temp_sp:     Number(r.temp_sp)     || 0,\n        t_calor_s:   Number(r.t_calor_s)   || 0,\n        t_venturi_s: Number(r.t_venturi_s) || 0,\n        t_vacio_s:   Number(r.t_vacio_s)   || 0\n    }))\n};\nmsg.payload = receta;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 540,
+        "y": 960,
+        "wires": [
+            [
+                "2d3b0c41c93ac383"
+            ]
+        ]
+    },
+    {
+        "id": "2d3b0c41c93ac383",
+        "type": "subflow:64abd0eccdf7299e",
+        "z": "2afc856ff71a6fbf",
+        "name": "Versionar Receta OP006",
+        "x": 760,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "72432a2542d1a961",
+        "type": "ui_text_input",
+        "z": "2afc856ff71a6fbf",
+        "name": "Obs OP006",
+        "label": "Observaciones",
+        "tooltip": "",
+        "group": "e0a5895791804af2",
+        "order": 13,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "52b1b830a6328823",
+        "type": "ui_button",
+        "z": "2afc856ff71a6fbf",
+        "name": "OK",
+        "group": "e0a5895791804af2",
+        "order": 14,
+        "width": 3,
+        "height": 1,
+        "label": "✅ OK",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 800,
+        "wires": [
+            [
+                "0abb8519c7e61029"
+            ]
+        ]
+    },
+    {
+        "id": "eebc7a0298ef5658",
+        "type": "ui_button",
+        "z": "2afc856ff71a6fbf",
+        "name": "NOK",
+        "group": "e0a5895791804af2",
+        "order": 15,
+        "width": 3,
+        "height": 1,
+        "label": "❌ NOK",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 340,
+        "y": 800,
+        "wires": [
+            [
+                "0abb8519c7e61029"
+            ]
+        ]
+    },
+    {
+        "id": "0abb8519c7e61029",
+        "type": "function",
+        "z": "2afc856ff71a6fbf",
+        "name": "OK/NOK OP006",
+        "func": "\nconst ok = !String(msg.topic||'').includes('NOK');\nmsg.payload = {\n    sn:       flow.get('op006_sn') || '-',\n    op_codigo: flow.get('op006_op') || 'OP006',\n    ok,\n    obs:      flow.get('op006_obs') || '',\n    fin:      new Date().toISOString()\n};\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 800,
+        "wires": [
+            [
+                "ae04fcf018e96243"
+            ]
+        ]
+    },
+    {
+        "id": "ae04fcf018e96243",
+        "type": "subflow:5388fa6269bbb5cb",
+        "z": "2afc856ff71a6fbf",
+        "name": "Guardar Reg OP006",
+        "x": 760,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "298fde89c54abff1",
+        "type": "postgresql",
+        "z": "2afc856ff71a6fbf",
+        "name": "SELECT receta OP006",
+        "query": "\nSELECT rv.params_json\nFROM fabrica.recipe_versions rv\nJOIN fabrica.recipes r ON r.receta_id=rv.receta_id\nWHERE r.op_codigo IN ('OP006','OP010') AND r.activa=true\n  AND rv.version=r.version_actual\nORDER BY r.op_codigo LIMIT 1;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 340,
+        "y": 860,
+        "wires": [
+            [
+                "a12a8a95bdd7b5d5"
+            ]
+        ]
+    },
+    {
+        "id": "cdadad7c67ac7123",
+        "type": "ui_led",
+        "z": "2afc856ff71a6fbf",
+        "order": 6,
+        "group": "0ae246ded5be4bb5",
+        "width": 3,
+        "height": 1,
+        "label": "Calefactor",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Calefactor",
+        "x": 500,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "2d3ab640bf347313",
+        "type": "ui_led",
+        "z": "2afc856ff71a6fbf",
+        "order": 7,
+        "group": "0ae246ded5be4bb5",
+        "width": 3,
+        "height": 1,
+        "label": "Venturi",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Venturi",
+        "x": 500,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "c748ee4333aa498e",
+        "type": "ui_led",
+        "z": "2afc856ff71a6fbf",
+        "order": 8,
+        "group": "0ae246ded5be4bb5",
+        "width": 3,
+        "height": 1,
+        "label": "Purga",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Purga",
+        "x": 500,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "9f6c9b9f6e0e7b73",
+        "type": "ui_dropdown",
+        "z": "081f4adc5b17644e",
+        "name": "Selección Operación",
+        "label": "Operación",
+        "group": "fb468877bc9341eb",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "options": [
+            {
+                "label": "OP001 - Fabricación Molde",
+                "value": "OP001"
+            },
+            {
+                "label": "OP002 - Fresado / Corte",
+                "value": "OP002"
+            },
+            {
+                "label": "OP004 - Desbaste",
+                "value": "OP004"
+            },
+            {
+                "label": "OP007 - Alisado",
+                "value": "OP007"
+            },
+            {
+                "label": "OP008 - Inyección",
+                "value": "OP008"
+            },
+            {
+                "label": "OP011 - Inspección Final",
+                "value": "OP011"
+            }
+        ],
+        "payload": "",
+        "topic": "",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "950786f38f4f7b2d",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "SN Manual",
+        "label": "SN pieza",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e60b4f2e616d0257",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "Referencia",
+        "label": "Referencia (R-X-YYYY_ZZ)",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f9d82b85c57070c9",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "Material",
+        "label": "Material (M-X-YYY)",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 4,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "76bb8b822099bafc",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "kg ABS",
+        "label": "kg ABS (OP001)",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "137d744a558a9485",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "kg PLA",
+        "label": "kg PLA (OP001)",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ec6c0cf92d8bd9d0",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "Qty prep",
+        "label": "Cant. preparada g (OP008)",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 7,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d1831644ba143e4a",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "Qty rem",
+        "label": "Cant. remanente g (OP008)",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 8,
+        "width": 3,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7f02015ad1bc8dd1",
+        "type": "ui_text_input",
+        "z": "081f4adc5b17644e",
+        "name": "Obs Manual",
+        "label": "Observaciones",
+        "tooltip": "",
+        "group": "fb468877bc9341eb",
+        "order": 9,
+        "width": 12,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6a907018c6525e23",
+        "type": "ui_button",
+        "z": "081f4adc5b17644e",
+        "name": "Iniciar OP",
+        "group": "fb468877bc9341eb",
+        "order": 10,
+        "width": 6,
+        "height": 1,
+        "label": "▶ Iniciar Operación",
+        "color": "white",
+        "bgcolor": "#2980b9",
+        "x": 120,
+        "y": 460,
+        "wires": [
+            [
+                "46d5f3930e323e60"
+            ]
+        ]
+    },
+    {
+        "id": "d12ef58e1371bfc8",
+        "type": "ui_button",
+        "z": "081f4adc5b17644e",
+        "name": "Fin OK",
+        "group": "fb468877bc9341eb",
+        "order": 11,
+        "width": 3,
+        "height": 1,
+        "label": "✅ Fin OK",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 500,
+        "wires": [
+            [
+                "46d5f3930e323e60"
+            ]
+        ]
+    },
+    {
+        "id": "f2b2d92c3c20f33e",
+        "type": "ui_button",
+        "z": "081f4adc5b17644e",
+        "name": "Fin NOK",
+        "group": "fb468877bc9341eb",
+        "order": 12,
+        "width": 3,
+        "height": 1,
+        "label": "❌ Fin NOK",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 340,
+        "y": 500,
+        "wires": [
+            [
+                "46d5f3930e323e60"
+            ]
+        ]
+    },
+    {
+        "id": "46d5f3930e323e60",
+        "type": "function",
+        "z": "081f4adc5b17644e",
+        "name": "Preparar registro operación manual",
+        "func": "\nconst ctx = flow.get('manForm') || {};\nconst isStart = msg._srcId === 'MAN_START_BTN';\nconst isOK    = msg._srcId === 'MAN_OK_BTN';\nconst isNOK   = msg._srcId === 'MAN_NOK_BTN';\n\nif (isStart) {\n    // Guardar timestamp inicio\n    flow.set('man_inicio', new Date().toISOString());\n    flow.set('man_sn', ctx.sn || flow.get('currentSN') || '-');\n    node.status({fill:'blue',shape:'dot',text:`Inicio: ${flow.get('man_sn')}`});\n    return null;  // no insertar aún\n}\n\nconst ok = isOK ? true : (isNOK ? false : null);\nmsg.payload = {\n    sn:         ctx.sn       || flow.get('man_sn') || '-',\n    op_codigo:  ctx.op       || 'OP001',\n    ok,\n    obs:        ctx.obs      || '',\n    inicio:     flow.get('man_inicio') || null,\n    fin:        new Date().toISOString(),\n    abs_kg:     parseFloat(ctx.abs_kg)    || null,\n    pla_kg:     parseFloat(ctx.pla_kg)    || null,\n    qty_prep_g: parseFloat(ctx.qty_prep)  || null,\n    qty_rem_g:  parseFloat(ctx.qty_rem)   || null\n};\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 480,
+        "wires": [
+            [
+                "195ae350c3ddcfec"
+            ]
+        ]
+    },
+    {
+        "id": "195ae350c3ddcfec",
+        "type": "subflow:5388fa6269bbb5cb",
+        "z": "081f4adc5b17644e",
+        "name": "Guardar Op Manual",
+        "x": 780,
+        "y": 480,
+        "wires": [
+            [
+                "3eb25e33bff2fe49"
+            ]
+        ]
+    },
+    {
+        "id": "79ef3e8ccb645b24",
+        "type": "inject",
+        "z": "081f4adc5b17644e",
+        "name": "Cargar historial operaciones",
+        "repeat": "60",
+        "once": true,
+        "onceDelay": 5,
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 640,
+        "wires": [
+            [
+                "93ca4f1b5e306503"
+            ]
+        ]
+    },
+    {
+        "id": "3eb25e33bff2fe49",
+        "type": "function",
+        "z": "081f4adc5b17644e",
+        "name": "Formatear tabla historial",
+        "func": "\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\nmsg.payload = rows.map(r => ({\n    SN:       r.sn,\n    OP:       r.op_codigo,\n    OK:       r.ok === true ? '✅' : (r.ok === false ? '❌' : '—'),\n    Inicio:   r.inicio ? r.inicio.slice(0,16).replace('T',' ') : '-',\n    Fin:      r.fin    ? r.fin.slice(0,16).replace('T',' ')    : '-',\n    'Dur(s)': r.duracion_s || '-',\n    Receta:   r.receta_id || '-',\n    Obs:      r.obs || ''\n}));\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 640,
+        "wires": [
+            [
+                "21eeb6371eb94bad"
+            ]
+        ]
+    },
+    {
+        "id": "21eeb6371eb94bad",
+        "type": "ui_table",
+        "z": "081f4adc5b17644e",
+        "group": "e504aa72fcaa4f96",
+        "name": "Historial Operaciones",
+        "order": 1,
+        "width": 24,
+        "height": 8,
+        "outputs": 0,
+        "x": 780,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "93ca4f1b5e306503",
+        "type": "postgresql",
+        "z": "081f4adc5b17644e",
+        "name": "SELECT operation_logs recientes",
+        "query": "\nSELECT ol.sn, ol.op_codigo, ol.ok,\n       ol.inicio::text AS inicio, ol.fin::text AS fin,\n       ol.duracion_s, ol.obs,\n       ol.receta_id\nFROM fabrica.operation_logs ol\nORDER BY ol.created_at DESC\nLIMIT 200;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 200,
+        "outputs": 1,
+        "x": 340,
+        "y": 640,
+        "wires": [
+            [
+                "3eb25e33bff2fe49"
+            ]
+        ]
+    },
+    {
+        "id": "0719cbece86cb9ed",
+        "type": "function",
+        "z": "69bf6c05e2621b06",
+        "name": "Formatear alarmas para tabla",
+        "func": "\nconst alarms = msg._alarms || flow.get('activeAlarms') || [];\nmsg.payload = alarms;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 200,
+        "y": 100,
+        "wires": [
+            [
+                "cdc2dddf740d0220"
+            ]
+        ]
+    },
+    {
+        "id": "cdc2dddf740d0220",
+        "type": "ui_table",
+        "z": "69bf6c05e2621b06",
+        "group": "bca89778cd8f444d",
+        "name": "Tabla Alarmas Activas",
+        "order": 1,
+        "width": 24,
+        "height": 8,
+        "outputs": 0,
+        "x": 460,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "f16635a595412cba",
+        "type": "ui_button",
+        "z": "69bf6c05e2621b06",
+        "name": "Limpiar Alarmas",
+        "group": "bca89778cd8f444d",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "label": "🗑 Limpiar alarmas resueltas",
+        "color": "white",
+        "bgcolor": "#7f8c8d",
+        "x": 120,
+        "y": 200,
+        "wires": [
+            [
+                "f0eb143b952c9dc3"
+            ]
+        ]
+    },
+    {
+        "id": "f0eb143b952c9dc3",
+        "type": "function",
+        "z": "69bf6c05e2621b06",
+        "name": "Limpiar lista alarmas",
+        "func": "\nflow.set('activeAlarms', []);\nmsg.payload = [];\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 200,
+        "wires": [
+            [
+                "cdc2dddf740d0220"
+            ]
+        ]
+    },
+    {
+        "id": "fa98ce82f0037fde",
+        "type": "ui_table",
+        "z": "69bf6c05e2621b06",
+        "group": "119a895aa32447bc",
+        "name": "Heartbeat Máquinas",
+        "order": 1,
+        "width": 24,
+        "height": 4,
+        "outputs": 0,
+        "x": 460,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "db9fd5b6037e4ab9",
+        "type": "inject",
+        "z": "63844ba242d08c2e",
+        "name": "Watchdog tick 30s",
+        "repeat": "30",
+        "once": true,
+        "onceDelay": 10,
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "77262bfc48e62e18"
+            ]
+        ]
+    },
+    {
+        "id": "77262bfc48e62e18",
+        "type": "function",
+        "z": "63844ba242d08c2e",
+        "name": "Comprobar HB de cada máquina",
+        "func": "\nconst machines = ['OP003','OP005','OP006','OP009'];\nconst hbs   = flow.get('heartbeats') || {};\nconst now   = Date.now();\nconst msgs  = [];\nmachines.forEach(m => {\n    const hb = hbs[m];\n    if (!hb) {\n        // Nunca ha recibido HB → alerta\n        msgs.push({\n            topic:   'fabrica/sistema/alertas',\n            payload: JSON.stringify({\n                origen: m, nivel:'WARN',\n                code:'NO_HB',\n                msg: `${m}: sin heartbeat registrado`\n            }),\n            qos: 1, retain: false\n        });\n        return;\n    }\n    const age = (now - new Date(hb.ts).getTime()) / 1000;\n    if (age > 60) {\n        msgs.push({\n            topic:   'fabrica/sistema/alertas',\n            payload: JSON.stringify({\n                origen: m, nivel:'WARN',\n                code:'HB_TIMEOUT',\n                msg: `${m}: sin heartbeat desde hace ${Math.round(age)}s`\n            }),\n            qos: 1, retain: false\n        });\n    }\n});\nreturn msgs.length ? msgs : null;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 100,
+        "wires": [
+            [
+                "ddcdd6058df144ed"
+            ]
+        ]
+    },
+    {
+        "id": "ddcdd6058df144ed",
+        "type": "mqtt out",
+        "z": "63844ba242d08c2e",
+        "name": "Publish Watchdog Alerts",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "broker": "a2d8b74d0402487b",
+        "x": 580,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "76dd06d187337609",
+        "type": "ui_dropdown",
+        "z": "10037d0d32692a91",
+        "name": "Filtro OP recetas",
+        "label": "Operación",
+        "group": "ac010299629f4991",
+        "order": 1,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "options": [
+            {
+                "label": "Todas",
+                "value": "ALL"
+            },
+            {
+                "label": "OP003",
+                "value": "OP003"
+            },
+            {
+                "label": "OP005",
+                "value": "OP005"
+            },
+            {
+                "label": "OP006",
+                "value": "OP006"
+            },
+            {
+                "label": "OP009",
+                "value": "OP009"
+            }
+        ],
+        "payload": "",
+        "topic": "",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "3ebb639b99d091ac"
+            ]
+        ]
+    },
+    {
+        "id": "ad573b89d06ec298",
+        "type": "inject",
+        "z": "10037d0d32692a91",
+        "name": "Auto-cargar recetas",
+        "repeat": "",
+        "once": true,
+        "onceDelay": 3,
+        "payload": "ALL",
+        "payloadType": "str",
+        "x": 120,
+        "y": 60,
+        "wires": [
+            [
+                "3ebb639b99d091ac"
+            ]
+        ]
+    },
+    {
+        "id": "aa67e5b7f25c048c",
+        "type": "function",
+        "z": "10037d0d32692a91",
+        "name": "Formatear tabla recetas",
+        "func": "\nconst rows = Array.isArray(msg.payload) ? msg.payload : [];\nmsg.payload = rows.map(r => ({\n    ID:         r.receta_id,\n    OP:         r.op_codigo,\n    Descripción: r.descripcion || '-',\n    Versión:    r.version_actual,\n    Activa:     r.activa ? '✅' : '❌',\n    Actualizada: r.actualizada ? r.actualizada.slice(0,16).replace('T',' ') : '-'\n}));\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 580,
+        "y": 100,
+        "wires": [
+            [
+                "b382cebd7ae31091"
+            ]
+        ]
+    },
+    {
+        "id": "b382cebd7ae31091",
+        "type": "ui_table",
+        "z": "10037d0d32692a91",
+        "group": "ac010299629f4991",
+        "name": "Tabla Recetas",
+        "order": 2,
+        "width": 24,
+        "height": 6,
+        "outputs": 1,
+        "x": 780,
+        "y": 100,
+        "wires": [
+            [
+                "008a926c3ff6d725"
+            ]
+        ]
+    },
+    {
+        "id": "f9cc246c84bc354e",
+        "type": "function",
+        "z": "10037d0d32692a91",
+        "name": "Formatear historial versiones",
+        "func": "\nconst recId = msg._clickedReceta || '-';\nconst rows  = Array.isArray(msg.payload) ? msg.payload : [];\nmsg.payload = rows.map(r => ({\n    Versión: r.version,\n    'Modificado por': r.modificado_por || 'Sistema',\n    'Razón cambio': r.change_reason || '-',\n    Creada: r.creada ? r.creada.slice(0,16).replace('T',' ') : '-',\n    Params: JSON.stringify(r.params_json).slice(0,80) + '...'\n}));\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 580,
+        "y": 260,
+        "wires": [
+            [
+                "f9205dceac74a767"
+            ]
+        ]
+    },
+    {
+        "id": "f9205dceac74a767",
+        "type": "ui_table",
+        "z": "10037d0d32692a91",
+        "group": "dd2a117881f44b85",
+        "name": "Historial Versiones Receta",
+        "order": 1,
+        "width": 24,
+        "height": 8,
+        "outputs": 0,
+        "x": 780,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "3ebb639b99d091ac",
+        "type": "postgresql",
+        "z": "10037d0d32692a91",
+        "name": "SELECT recetas activas",
+        "query": "\nSELECT r.receta_id, r.op_codigo, r.descripcion,\n       r.version_actual, r.activa,\n       r.updated_at::text AS actualizada\nFROM fabrica.recipes r\nWHERE ($1::text = 'ALL' OR r.op_codigo = $1::text)\nORDER BY r.op_codigo, r.receta_id;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 50,
+        "outputs": 1,
+        "x": 380,
+        "y": 100,
+        "wires": [
+            [
+                "aa67e5b7f25c048c"
+            ]
+        ]
+    },
+    {
+        "id": "008a926c3ff6d725",
+        "type": "postgresql",
+        "z": "10037d0d32692a91",
+        "name": "SELECT historial versiones",
+        "query": "\nSELECT rv.version, rv.change_reason,\n       rv.created_at::text AS creada,\n       op.nombre AS modificado_por,\n       rv.params_json\nFROM fabrica.recipe_versions rv\nLEFT JOIN fabrica.operarios op ON op.id = rv.changed_by\nWHERE rv.receta_id = $1\nORDER BY rv.version DESC;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 50,
+        "outputs": 1,
+        "x": 380,
+        "y": 260,
+        "wires": [
+            [
+                "f9cc246c84bc354e"
+            ]
+        ]
+    },
+    {
+        "id": "017da2cf94b110cf",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "Formatear tel OP005 dashboard",
+        "func": "\nconst d = msg.payload || {};\nnode.send([\n    {payload: d.estado || '-'},\n    {payload: `${d.ciclo_actual||0}/${d.ciclo_total||0}`},\n    {payload: d.sn || '-'},\n    {payload: d.bomba_pct != null ? Number(d.bomba_pct) : 0},\n    {payload: d.valv_agua_on ? 1 : 0},\n    {payload: d.valv_acid_on ? 1 : 0},\n    {payload: d.aire_on      ? 1 : 0},\n    {payload: d.us_on        ? 1 : 0},\n    {payload: d.luz_op_on    ? 1 : 0}\n]);\n",
+        "outputs": 9,
+        "noerr": 0,
+        "x": 200,
+        "y": 80,
+        "wires": [
+            [
+                "3a987e5ba3ce0246"
+            ],
+            [
+                "9d762e4d369ab763"
+            ],
+            [
+                "ad748fed8ff3145e"
+            ],
+            [
+                "c0e6b1ebc7f4d137"
+            ],
+            [
+                "65a06949319ae490"
+            ],
+            [
+                "bf4fc3c4827e349d"
+            ],
+            [
+                "69606481a009f1fc"
+            ],
+            [
+                "e3aecb3867896f94"
+            ],
+            [
+                "a42f4737be752b84"
+            ]
+        ]
+    },
+    {
+        "id": "3a987e5ba3ce0246",
+        "type": "ui_text",
+        "z": "c4774d337d0476ee",
+        "group": "9599b750791f4f00",
+        "order": 1,
+        "width": 4,
+        "height": 1,
+        "name": "Estado",
+        "label": "Estado",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "9d762e4d369ab763",
+        "type": "ui_text",
+        "z": "c4774d337d0476ee",
+        "group": "9599b750791f4f00",
+        "order": 2,
+        "width": 4,
+        "height": 1,
+        "name": "Ciclo",
+        "label": "Ciclo",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "ad748fed8ff3145e",
+        "type": "ui_text",
+        "z": "c4774d337d0476ee",
+        "group": "9599b750791f4f00",
+        "order": 3,
+        "width": 4,
+        "height": 1,
+        "name": "SN en proceso",
+        "label": "SN en proceso",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "c0e6b1ebc7f4d137",
+        "type": "ui_gauge",
+        "z": "c4774d337d0476ee",
+        "name": "Bomba % OP005",
+        "group": "9599b750791f4f00",
+        "order": 4,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "Bomba %",
+        "label": "Bomba (%)",
+        "min": "0",
+        "max": "100",
+        "seg1": "",
+        "seg2": "",
+        "x": 500,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "bdb3fcccfc31c150",
+        "type": "ui_text_input",
+        "z": "c4774d337d0476ee",
+        "name": "SN OP005",
+        "label": "SN pieza",
+        "tooltip": "",
+        "group": "8347c79822ab428c",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "18c7697e1827a12d",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "▶ START",
+        "group": "8347c79822ab428c",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "label": "▶ START",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 540,
+        "wires": [
+            [
+                "6e1029be10bfdf0e"
+            ]
+        ]
+    },
+    {
+        "id": "6e1029be10bfdf0e",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "CMD OP005 start",
+        "func": "\nmsg.machineId = 'OP005';\nmsg.cmdType   = 'start';\nmsg.payload   = JSON.stringify({sn: flow.get(\"op005_sn\")||\"\", op:\"OP005\"});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 320,
+        "y": 540,
+        "wires": [
+            [
+                "b888519a503eb949"
+            ]
+        ]
+    },
+    {
+        "id": "b888519a503eb949",
+        "type": "subflow:2f3ed58423672343",
+        "z": "c4774d337d0476ee",
+        "name": "Send start OP005",
+        "x": 560,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c322943fd60015c0",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "⏹ STOP",
+        "group": "8347c79822ab428c",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "label": "⏹ STOP",
+        "color": "white",
+        "bgcolor": "#e67e22",
+        "x": 120,
+        "y": 580,
+        "wires": [
+            [
+                "c723fea86908da64"
+            ]
+        ]
+    },
+    {
+        "id": "c723fea86908da64",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "CMD OP005 stop",
+        "func": "\nmsg.machineId = 'OP005';\nmsg.cmdType   = 'stop';\nmsg.payload   = \"STOP\";\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 320,
+        "y": 580,
+        "wires": [
+            [
+                "a3d018a55e58e5f7"
+            ]
+        ]
+    },
+    {
+        "id": "a3d018a55e58e5f7",
+        "type": "subflow:2f3ed58423672343",
+        "z": "c4774d337d0476ee",
+        "name": "Send stop OP005",
+        "x": 560,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a02c8d3228994119",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "➡ Fase OK",
+        "group": "8347c79822ab428c",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "label": "➡ Fase OK",
+        "color": "white",
+        "bgcolor": "#2980b9",
+        "x": 120,
+        "y": 660,
+        "wires": [
+            [
+                "54e2812a0556dc8c"
+            ]
+        ]
+    },
+    {
+        "id": "54e2812a0556dc8c",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "CMD OP005 fase",
+        "func": "\nmsg.machineId = 'OP005';\nmsg.cmdType   = 'fase';\nmsg.payload   = JSON.stringify({fase: (flow.get(\"op005_fase\")||1)+1});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 320,
+        "y": 660,
+        "wires": [
+            [
+                "d5d9082dfc2ee0f8"
+            ]
+        ]
+    },
+    {
+        "id": "d5d9082dfc2ee0f8",
+        "type": "subflow:2f3ed58423672343",
+        "z": "c4774d337d0476ee",
+        "name": "Send fase OP005",
+        "x": 560,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "81e25b12099466d2",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "🚨 EMERGENCY OP005",
+        "group": "8347c79822ab428c",
+        "order": 4,
+        "width": 6,
+        "height": 2,
+        "label": "🚨 EMERGENCY",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 120,
+        "y": 620,
+        "wires": [
+            [
+                "1592217e56160221"
+            ]
+        ]
+    },
+    {
+        "id": "1592217e56160221",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "EMERGENCY OP005",
+        "func": "\nmsg.topic   = 'fabrica/maquinas/OP005/cmd/emergency';\nmsg.payload = 'EMERGENCY';\nmsg.qos     = 1;\nmsg.retain  = false;\nnode.warn('⚠️ EMERGENCY OP005 activada desde dashboard');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 620,
+        "wires": [
+            [
+                "9a469acc57c01f62"
+            ]
+        ]
+    },
+    {
+        "id": "9a469acc57c01f62",
+        "type": "mqtt out",
+        "z": "c4774d337d0476ee",
+        "name": "MQTT EMERGENCY OP005",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "broker": "a2d8b74d0402487b",
+        "x": 580,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "06140db5bef4f162",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "Llenado Manual OP005",
+        "group": "8347c79822ab428c",
+        "order": 6,
+        "width": 6,
+        "height": 1,
+        "label": "💧 Llenado Manual (Hold)",
+        "color": "white",
+        "bgcolor": "#16a085",
+        "x": 120,
+        "y": 700,
+        "wires": [
+            [
+                "ceb2db24b5e91508"
+            ]
+        ]
+    },
+    {
+        "id": "ceb2db24b5e91508",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "CMD Llenado OP005",
+        "func": "\nconst on = !flow.get('op005_llenado');\nflow.set('op005_llenado', on);\nmsg.machineId = 'OP005';\nmsg.cmdType   = 'llenado';\nmsg.payload   = JSON.stringify({on});\nnode.status({fill: on?'blue':'grey', shape:'dot', text: on?'ON':'OFF'});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 700,
+        "wires": [
+            [
+                "e2d11ce8ef16f83c"
+            ]
+        ]
+    },
+    {
+        "id": "e2d11ce8ef16f83c",
+        "type": "subflow:2f3ed58423672343",
+        "z": "c4774d337d0476ee",
+        "name": "Send llenado OP005",
+        "x": 560,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d2b54bc3ac27ff67",
+        "type": "ui_text_input",
+        "z": "c4774d337d0476ee",
+        "name": "Obs OP005",
+        "label": "Observaciones",
+        "tooltip": "",
+        "group": "8347c79822ab428c",
+        "order": 7,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ccb8e49796b045f7",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "OK OP005",
+        "group": "8347c79822ab428c",
+        "order": 8,
+        "width": 3,
+        "height": 1,
+        "label": "✅ OK",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 800,
+        "wires": [
+            [
+                "782d9a1f9993cacd"
+            ]
+        ]
+    },
+    {
+        "id": "c4de7f0465b55020",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "NOK OP005",
+        "group": "8347c79822ab428c",
+        "order": 9,
+        "width": 3,
+        "height": 1,
+        "label": "❌ NOK",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 340,
+        "y": 800,
+        "wires": [
+            [
+                "782d9a1f9993cacd"
+            ]
+        ]
+    },
+    {
+        "id": "782d9a1f9993cacd",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "OK/NOK OP005",
+        "func": "\nconst srcLabel = (msg.topic||'') + (msg._msgid||'');\n// Distinguir por nombre del nodo que activó (se pasa como topic en ui_button)\nconst ok = msg.payload !== false;\nmsg.payload = {\n    sn:        flow.get('op005_sn') || '-',\n    op_codigo: 'OP005',\n    ok,\n    obs:       flow.get('op005_obs') || '',\n    fin:       new Date().toISOString(),\n    receta_id: flow.get('op005_receta_id') || null\n};\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 800,
+        "wires": [
+            [
+                "3ad86809f26e2fe2"
+            ]
+        ]
+    },
+    {
+        "id": "3ad86809f26e2fe2",
+        "type": "subflow:5388fa6269bbb5cb",
+        "z": "c4774d337d0476ee",
+        "name": "Guardar Reg OP005",
+        "x": 780,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "98a38c2ec3d7c3de",
+        "type": "inject",
+        "z": "c4774d337d0476ee",
+        "name": "Cargar receta OP005",
+        "repeat": "",
+        "once": true,
+        "onceDelay": 4,
+        "payload": "OP005",
+        "payloadType": "str",
+        "x": 120,
+        "y": 920,
+        "wires": [
+            [
+                "113f90aa7b3e18e1"
+            ]
+        ]
+    },
+    {
+        "id": "70758a84c47dd4ab",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "Formatear receta OP005 para tabla",
+        "func": "\nconst rows = msg.payload;\nif (!rows || !rows.length) {\n    msg.payload = [\n        {ciclo:1, tipo:'AGUA',         t_bombeo_s:60, bomba_pct:70, t_aire_s:20, t_us_s:40, desc:'Aclarado agua desionizada'},\n        {ciclo:2, tipo:'ACIDO_ACETICO',t_bombeo_s:45, bomba_pct:60, t_aire_s:15, t_us_s:30, desc:'Neutralización ácido acético'}\n    ];\n} else {\n    const params = rows[0].params_json || {};\n    msg.payload = (params.ciclos || []).map((c,i) => ({\n        ciclo:      i+1,\n        tipo:       c.tipo       || 'AGUA',\n        t_bombeo_s: c.t_bombeo_s || 0,\n        bomba_pct:  c.bomba_pct  || 0,\n        t_aire_s:   c.t_aire_s   || 0,\n        t_us_s:     c.t_us_s     || 0,\n        desc:       c.desc       || ''\n    }));\n}\nflow.set('op005_receta_rows', msg.payload);\nflow.set('op005_receta_id', 'RP-OP005_active');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 920,
+        "wires": [
+            [
+                "7c8adf050569711a"
+            ]
+        ]
+    },
+    {
+        "id": "7c8adf050569711a",
+        "type": "ui_table",
+        "z": "c4774d337d0476ee",
+        "group": "0e6ff21ec01b4c06",
+        "name": "Receta OP005 Editable",
+        "order": 1,
+        "width": 24,
+        "height": 6,
+        "columns": [
+            {
+                "title": "#",
+                "key": "ciclo",
+                "width": "40px",
+                "align": "center",
+                "type": "num"
+            },
+            {
+                "title": "Tipo Fluido",
+                "key": "tipo",
+                "width": "140px",
+                "align": "left",
+                "type": "text"
+            },
+            {
+                "title": "T.Bombeo(s)",
+                "key": "t_bombeo_s",
+                "width": "100px",
+                "type": "num"
+            },
+            {
+                "title": "Bomba(%)",
+                "key": "bomba_pct",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "T.Aire(s)",
+                "key": "t_aire_s",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "T.US(s)",
+                "key": "t_us_s",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "Descripción",
+                "key": "desc",
+                "width": "200px",
+                "type": "text"
+            }
+        ],
+        "outputs": 1,
+        "x": 780,
+        "y": 920,
+        "wires": [
+            [
+                "6c58dec785c79686"
+            ]
+        ]
+    },
+    {
+        "id": "5c1d90465d498bf3",
+        "type": "ui_button",
+        "z": "c4774d337d0476ee",
+        "name": "Guardar Receta OP005",
+        "group": "0e6ff21ec01b4c06",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "label": "💾 Guardar Versión Nueva",
+        "color": "white",
+        "bgcolor": "#8e44ad",
+        "x": 120,
+        "y": 1020,
+        "wires": [
+            [
+                "6c58dec785c79686"
+            ]
+        ]
+    },
+    {
+        "id": "6c58dec785c79686",
+        "type": "function",
+        "z": "c4774d337d0476ee",
+        "name": "Construir receta OP005",
+        "func": "\nif (Array.isArray(msg.payload)) {\n    flow.set('op005_receta_rows', msg.payload);\n}\nconst rows = flow.get('op005_receta_rows') || [];\nconst year = new Date().getFullYear().toString().slice(-2);\nconst receta = {\n    op_codigo:    'OP005',\n    receta_id:    `RP-OP005_${year}`,\n    descripcion:  'Aclarado agua y ácido acético',\n    num_valvulas: 2,\n    repeticiones: 1,\n    change_reason: 'Actualización desde dashboard',\n    ciclos: rows.map(r => ({\n        tipo:       r.tipo       || 'AGUA',\n        t_bombeo_s: Number(r.t_bombeo_s) || 0,\n        bomba_pct:  Number(r.bomba_pct)  || 0,\n        t_aire_s:   Number(r.t_aire_s)   || 0,\n        t_us_s:     Number(r.t_us_s)     || 0,\n        desc:       r.desc || ''\n    }))\n};\nmsg.payload = receta;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 1020,
+        "wires": [
+            [
+                "f44e90833a37c4e4"
+            ]
+        ]
+    },
+    {
+        "id": "f44e90833a37c4e4",
+        "type": "subflow:64abd0eccdf7299e",
+        "z": "c4774d337d0476ee",
+        "name": "Versionar Receta OP005",
+        "x": 780,
+        "y": 1020,
+        "wires": [
+            [
+                "5e3fb06aacd89731"
+            ]
+        ]
+    },
+    {
+        "id": "5e3fb06aacd89731",
+        "type": "mqtt out",
+        "z": "c4774d337d0476ee",
+        "name": "Publish receta OP005",
+        "topic": "",
+        "qos": "1",
+        "retain": "true",
+        "broker": "a2d8b74d0402487b",
+        "x": 980,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "113f90aa7b3e18e1",
+        "type": "postgresql",
+        "z": "c4774d337d0476ee",
+        "name": "SELECT receta OP005",
+        "query": "\nSELECT rv.params_json\nFROM fabrica.recipe_versions rv\nJOIN fabrica.recipes r ON r.receta_id = rv.receta_id\nWHERE r.op_codigo = 'OP005' AND r.activa = true\n  AND rv.version = r.version_actual\nLIMIT 1;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 340,
+        "y": 920,
+        "wires": [
+            [
+                "70758a84c47dd4ab"
+            ]
+        ]
+    },
+    {
+        "id": "65a06949319ae490",
+        "type": "ui_led",
+        "z": "c4774d337d0476ee",
+        "order": 5,
+        "group": "9599b750791f4f00",
+        "width": 2,
+        "height": 1,
+        "label": "V.Agua",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V.Agua",
+        "x": 500,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "bf4fc3c4827e349d",
+        "type": "ui_led",
+        "z": "c4774d337d0476ee",
+        "order": 6,
+        "group": "9599b750791f4f00",
+        "width": 2,
+        "height": 1,
+        "label": "V.Ácido",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V.Ácido",
+        "x": 500,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "69606481a009f1fc",
+        "type": "ui_led",
+        "z": "c4774d337d0476ee",
+        "order": 7,
+        "group": "9599b750791f4f00",
+        "width": 2,
+        "height": 1,
+        "label": "Aire",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Aire",
+        "x": 500,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "e3aecb3867896f94",
+        "type": "ui_led",
+        "z": "c4774d337d0476ee",
+        "order": 8,
+        "group": "9599b750791f4f00",
+        "width": 2,
+        "height": 1,
+        "label": "Ultrasonidos",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Ultrasonidos",
+        "x": 500,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "a42f4737be752b84",
+        "type": "ui_led",
+        "z": "c4774d337d0476ee",
+        "order": 9,
+        "group": "9599b750791f4f00",
+        "width": 2,
+        "height": 1,
+        "label": "Luz Operario",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Luz Operario",
+        "x": 500,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "fb5e7cc4ba34dcdb",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "Formatear tel OP009 dashboard",
+        "func": "\nconst d = msg.payload || {};\nnode.send([\n    {payload: d.temp_acetona != null ? parseFloat(Number(d.temp_acetona).toFixed(1)) : 0},\n    {payload: d.estado  || '-'},\n    {payload: `${d.ciclo_actual||0}`},\n    {payload: d.sn      || '-'},\n    {payload: `Fase ${d.fase||1}`},\n    {payload: d.us_on   ? 1 : 0},\n    {payload: d.bomba_pct != null ? Number(d.bomba_pct) : 0},\n    {payload: 1},   // válvula entrada (siempre visible cuando running)\n    {payload: 0}    // válvula salida (activa solo en fase destilado)\n]);\n",
+        "outputs": 9,
+        "noerr": 0,
+        "x": 200,
+        "y": 80,
+        "wires": [
+            [
+                "ba7b80b97a4fcee6"
+            ],
+            [
+                "d87396488a6c583e"
+            ],
+            [
+                "7c6eaccbebb5b432"
+            ],
+            [
+                "acee23210903edb3"
+            ],
+            [
+                "ed594e67bb9d30e9"
+            ],
+            [
+                "bff67efb0a6bf85c"
+            ],
+            [
+                "3c2ab332ce21f87e"
+            ],
+            [
+                "9264efa88f9f6bf2"
+            ],
+            [
+                "686ffb28b47d6287"
+            ]
+        ]
+    },
+    {
+        "id": "ba7b80b97a4fcee6",
+        "type": "ui_gauge",
+        "z": "3ca8d078e9fa9972",
+        "name": "Temp Acetona",
+        "group": "d8d00ba248bd4cf5",
+        "order": 1,
+        "width": 4,
+        "height": 4,
+        "gtype": "gage",
+        "title": "°C Acetona",
+        "label": "Temperatura Acetona (°C)",
+        "min": "0",
+        "max": "60",
+        "seg1": "30",
+        "seg2": "50",
+        "x": 500,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "d87396488a6c583e",
+        "type": "ui_text",
+        "z": "3ca8d078e9fa9972",
+        "group": "d8d00ba248bd4cf5",
+        "order": 2,
+        "width": 4,
+        "height": 1,
+        "name": "Estado",
+        "label": "Estado",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "7c6eaccbebb5b432",
+        "type": "ui_text",
+        "z": "3ca8d078e9fa9972",
+        "group": "d8d00ba248bd4cf5",
+        "order": 3,
+        "width": 4,
+        "height": 1,
+        "name": "Ciclo",
+        "label": "Ciclo",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "acee23210903edb3",
+        "type": "ui_text",
+        "z": "3ca8d078e9fa9972",
+        "group": "d8d00ba248bd4cf5",
+        "order": 4,
+        "width": 4,
+        "height": 1,
+        "name": "SN",
+        "label": "SN",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ed594e67bb9d30e9",
+        "type": "ui_text",
+        "z": "3ca8d078e9fa9972",
+        "group": "d8d00ba248bd4cf5",
+        "order": 5,
+        "width": 4,
+        "height": 1,
+        "name": "Fase activa",
+        "label": "Fase activa",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 500,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "9d81536c599ddb33",
+        "type": "ui_text_input",
+        "z": "3ca8d078e9fa9972",
+        "name": "SN OP009",
+        "label": "SN pieza",
+        "tooltip": "",
+        "group": "e1686904bf064850",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "15c40ef2fcf352d9",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "▶ START",
+        "group": "e1686904bf064850",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "label": "▶ START",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 540,
+        "wires": [
+            [
+                "36920052cdf3ee9c"
+            ]
+        ]
+    },
+    {
+        "id": "36920052cdf3ee9c",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "CMD OP009 start",
+        "func": "\nmsg.machineId = 'OP009';\nmsg.cmdType   = 'start';\nmsg.payload   = JSON.stringify({sn: flow.get(\"op009_sn\")||\"\", op:\"OP009\"});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 320,
+        "y": 540,
+        "wires": [
+            [
+                "5a9bf201e1b31351"
+            ]
+        ]
+    },
+    {
+        "id": "5a9bf201e1b31351",
+        "type": "subflow:2f3ed58423672343",
+        "z": "3ca8d078e9fa9972",
+        "name": "Send start OP009",
+        "x": 560,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8bb1643a12bc420a",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "⏹ STOP",
+        "group": "e1686904bf064850",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "label": "⏹ STOP",
+        "color": "white",
+        "bgcolor": "#e67e22",
+        "x": 120,
+        "y": 580,
+        "wires": [
+            [
+                "8d288e71c45d45da"
+            ]
+        ]
+    },
+    {
+        "id": "8d288e71c45d45da",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "CMD OP009 stop",
+        "func": "\nmsg.machineId = 'OP009';\nmsg.cmdType   = 'stop';\nmsg.payload   = \"STOP\";\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 320,
+        "y": 580,
+        "wires": [
+            [
+                "c78be2b2748ffe51"
+            ]
+        ]
+    },
+    {
+        "id": "c78be2b2748ffe51",
+        "type": "subflow:2f3ed58423672343",
+        "z": "3ca8d078e9fa9972",
+        "name": "Send stop OP009",
+        "x": 560,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b50370e768cb3780",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "🔄 Nuevo Ciclo",
+        "group": "e1686904bf064850",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "label": "🔄 Nuevo Ciclo",
+        "color": "white",
+        "bgcolor": "#8e44ad",
+        "x": 120,
+        "y": 660,
+        "wires": [
+            [
+                "14199b51f860f2ce"
+            ]
+        ]
+    },
+    {
+        "id": "14199b51f860f2ce",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "CMD OP009 nuevo_ciclo",
+        "func": "\nmsg.machineId = 'OP009';\nmsg.cmdType   = 'nuevo_ciclo';\nmsg.payload   = \"NUEVO_CICLO\";\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 320,
+        "y": 660,
+        "wires": [
+            [
+                "ae984467c7c78ba3"
+            ]
+        ]
+    },
+    {
+        "id": "ae984467c7c78ba3",
+        "type": "subflow:2f3ed58423672343",
+        "z": "3ca8d078e9fa9972",
+        "name": "Send nuevo_ciclo OP009",
+        "x": 560,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e04593a56df8e1f4",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "➡ Siguiente Fase",
+        "group": "e1686904bf064850",
+        "order": 6,
+        "width": 6,
+        "height": 1,
+        "label": "➡ Siguiente Fase",
+        "color": "white",
+        "bgcolor": "#2980b9",
+        "x": 120,
+        "y": 700,
+        "wires": [
+            [
+                "c0abe5ceb38af254"
+            ]
+        ]
+    },
+    {
+        "id": "c0abe5ceb38af254",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "CMD OP009 fase",
+        "func": "\nmsg.machineId = 'OP009';\nmsg.cmdType   = 'fase';\nmsg.payload   = JSON.stringify({fase: (flow.get(\"op009_fase\")||1)+1});\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 320,
+        "y": 700,
+        "wires": [
+            [
+                "08ce3a61ef425697"
+            ]
+        ]
+    },
+    {
+        "id": "08ce3a61ef425697",
+        "type": "subflow:2f3ed58423672343",
+        "z": "3ca8d078e9fa9972",
+        "name": "Send fase OP009",
+        "x": 560,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "199bfbc2f11fd18b",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "🚨 EMERGENCY OP009",
+        "group": "e1686904bf064850",
+        "order": 4,
+        "width": 6,
+        "height": 2,
+        "label": "🚨 EMERGENCY",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 120,
+        "y": 620,
+        "wires": [
+            [
+                "dac04980c0bb122e"
+            ]
+        ]
+    },
+    {
+        "id": "dac04980c0bb122e",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "EMERGENCY OP009",
+        "func": "\nmsg.topic   = 'fabrica/maquinas/OP009/cmd/emergency';\nmsg.payload = 'EMERGENCY';\nmsg.qos     = 1;\nmsg.retain  = false;\nnode.warn('⚠️ EMERGENCY OP009 activada desde dashboard');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 340,
+        "y": 620,
+        "wires": [
+            [
+                "d134feec8d879b4a"
+            ]
+        ]
+    },
+    {
+        "id": "d134feec8d879b4a",
+        "type": "mqtt out",
+        "z": "3ca8d078e9fa9972",
+        "name": "MQTT EMERGENCY OP009",
+        "topic": "",
+        "qos": "1",
+        "retain": "false",
+        "broker": "a2d8b74d0402487b",
+        "x": 580,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "861ea63a47d34c17",
+        "type": "ui_text_input",
+        "z": "3ca8d078e9fa9972",
+        "name": "Obs OP009",
+        "label": "Observaciones finales",
+        "tooltip": "",
+        "group": "e1686904bf064850",
+        "order": 7,
+        "width": 6,
+        "height": 1,
+        "passthru": true,
+        "mode": "text",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 760,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9cee1b8bb4ab9892",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "OK OP009",
+        "group": "e1686904bf064850",
+        "order": 8,
+        "width": 3,
+        "height": 1,
+        "label": "✅ Pieza OK",
+        "color": "white",
+        "bgcolor": "#27ae60",
+        "x": 120,
+        "y": 800,
+        "wires": [
+            [
+                "ffbc9ae02bb6c61d"
+            ]
+        ]
+    },
+    {
+        "id": "2282fe9fd5bbd62f",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "NOK OP009",
+        "group": "e1686904bf064850",
+        "order": 9,
+        "width": 3,
+        "height": 1,
+        "label": "❌ Pieza NOK",
+        "color": "white",
+        "bgcolor": "#e74c3c",
+        "x": 340,
+        "y": 800,
+        "wires": [
+            [
+                "ffbc9ae02bb6c61d"
+            ]
+        ]
+    },
+    {
+        "id": "ffbc9ae02bb6c61d",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "OK/NOK OP009",
+        "func": "\nconst ok = msg.payload !== false;\nmsg.payload = {\n    sn:        flow.get('op009_sn') || '-',\n    op_codigo: 'OP009',\n    ok,\n    obs:       flow.get('op009_obs') || '',\n    fin:       new Date().toISOString(),\n    receta_id: flow.get('op009_receta_id') || null\n};\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 800,
+        "wires": [
+            [
+                "83a55acb8ecd42fc"
+            ]
+        ]
+    },
+    {
+        "id": "83a55acb8ecd42fc",
+        "type": "subflow:5388fa6269bbb5cb",
+        "z": "3ca8d078e9fa9972",
+        "name": "Guardar Reg OP009",
+        "x": 780,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9eab7c37872c6f26",
+        "type": "ui_text_input",
+        "z": "3ca8d078e9fa9972",
+        "name": "T.Ciclo horas",
+        "label": "Duración ciclo (horas)",
+        "tooltip": "",
+        "group": "e1686904bf064850",
+        "order": 10,
+        "width": 4,
+        "height": 1,
+        "passthru": true,
+        "mode": "number",
+        "delay": "",
+        "topic": "",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "str",
+        "x": 120,
+        "y": 840,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "97521282bdefd4c4",
+        "type": "inject",
+        "z": "3ca8d078e9fa9972",
+        "name": "Cargar receta OP009",
+        "repeat": "",
+        "once": true,
+        "onceDelay": 5,
+        "payload": "OP009",
+        "payloadType": "str",
+        "x": 120,
+        "y": 960,
+        "wires": [
+            [
+                "ffe2e9fae5bc269b"
+            ]
+        ]
+    },
+    {
+        "id": "0c8f96c42332bc71",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "Formatear receta OP009 para tabla",
+        "func": "\nconst rows = msg.payload;\nif (!rows || !rows.length) {\n    msg.payload = [\n        {fase:1, tipo:'DISOLUCION', us_on:'SI', bomba_on:'SI', bomba_pct:60, t_ciclo_h:4.0, desc:'Disolución externa ABS'},\n        {fase:2, tipo:'DISOLUCION', us_on:'SI', bomba_on:'SI', bomba_pct:70, t_ciclo_h:4.0, desc:'Disolución interna ABS'},\n        {fase:3, tipo:'DESTILADO',  us_on:'NO', bomba_on:'NO', bomba_pct:0,  t_ciclo_h:4.0, desc:'Destilado recuperación acetona'}\n    ];\n} else {\n    const params = rows[0].params_json || {};\n    const t_h    = params.t_ciclo_h || 4.0;\n    msg.payload = (params.ciclos || []).map((c,i) => ({\n        fase:      i+1,\n        tipo:      c.tipo      || 'DISOLUCION',\n        us_on:     c.us_on     ? 'SI' : 'NO',\n        bomba_on:  c.bomba_on  ? 'SI' : 'NO',\n        bomba_pct: c.bomba_pct || 0,\n        t_ciclo_h: params.t_ciclo_h || 4.0,\n        desc:      c.desc      || ''\n    }));\n}\nflow.set('op009_receta_rows', msg.payload);\nflow.set('op009_receta_id', 'RP-OP009_active');\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 960,
+        "wires": [
+            [
+                "48e886e275f3b55f"
+            ]
+        ]
+    },
+    {
+        "id": "48e886e275f3b55f",
+        "type": "ui_table",
+        "z": "3ca8d078e9fa9972",
+        "group": "01bfdeadd4b44314",
+        "name": "Receta OP009 Editable",
+        "order": 1,
+        "width": 24,
+        "height": 5,
+        "columns": [
+            {
+                "title": "Fase",
+                "key": "fase",
+                "width": "50px",
+                "align": "center",
+                "type": "num"
+            },
+            {
+                "title": "Tipo",
+                "key": "tipo",
+                "width": "130px",
+                "align": "left",
+                "type": "text"
+            },
+            {
+                "title": "US ON",
+                "key": "us_on",
+                "width": "70px",
+                "align": "center",
+                "type": "text"
+            },
+            {
+                "title": "Bomba ON",
+                "key": "bomba_on",
+                "width": "80px",
+                "align": "center",
+                "type": "text"
+            },
+            {
+                "title": "Bomba(%)",
+                "key": "bomba_pct",
+                "width": "80px",
+                "type": "num"
+            },
+            {
+                "title": "Duración(h)",
+                "key": "t_ciclo_h",
+                "width": "90px",
+                "type": "num"
+            },
+            {
+                "title": "Descripción",
+                "key": "desc",
+                "width": "220px",
+                "type": "text"
+            }
+        ],
+        "outputs": 1,
+        "x": 780,
+        "y": 960,
+        "wires": [
+            [
+                "e66b75fab428dfb5"
+            ]
+        ]
+    },
+    {
+        "id": "90c6670dfeb70db6",
+        "type": "ui_button",
+        "z": "3ca8d078e9fa9972",
+        "name": "Guardar Receta OP009",
+        "group": "01bfdeadd4b44314",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "label": "💾 Guardar Versión Nueva",
+        "color": "white",
+        "bgcolor": "#8e44ad",
+        "x": 120,
+        "y": 1060,
+        "wires": [
+            [
+                "e66b75fab428dfb5"
+            ]
+        ]
+    },
+    {
+        "id": "e66b75fab428dfb5",
+        "type": "function",
+        "z": "3ca8d078e9fa9972",
+        "name": "Construir receta OP009",
+        "func": "\nif (Array.isArray(msg.payload)) {\n    flow.set('op009_receta_rows', msg.payload);\n}\nconst rows  = flow.get('op009_receta_rows') || [];\nconst t_h   = parseFloat(flow.get('op009_t_ciclo') || 4.0);\nconst year  = new Date().getFullYear().toString().slice(-2);\nconst receta = {\n    op_codigo:    'OP009',\n    receta_id:    `RP-OP009_${year}`,\n    descripcion:  'Disolución molde ABS en acetona',\n    t_ciclo_h:    t_h,\n    change_reason: 'Actualización desde dashboard',\n    ciclos: rows.map(r => ({\n        tipo:      r.tipo      || 'DISOLUCION',\n        us_on:     r.us_on    === 'SI',\n        bomba_on:  r.bomba_on === 'SI',\n        bomba_pct: Number(r.bomba_pct) || 0,\n        t_ciclo_h: Number(r.t_ciclo_h) || t_h,\n        desc:      r.desc || ''\n    }))\n};\nmsg.payload = receta;\nreturn msg;\n",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 560,
+        "y": 1060,
+        "wires": [
+            [
+                "ef6070f883307659"
+            ]
+        ]
+    },
+    {
+        "id": "ef6070f883307659",
+        "type": "subflow:64abd0eccdf7299e",
+        "z": "3ca8d078e9fa9972",
+        "name": "Versionar Receta OP009",
+        "x": 780,
+        "y": 1060,
+        "wires": [
+            [
+                "62a72ccdfc5d19c6"
+            ]
+        ]
+    },
+    {
+        "id": "62a72ccdfc5d19c6",
+        "type": "mqtt out",
+        "z": "3ca8d078e9fa9972",
+        "name": "Publish receta OP009",
+        "topic": "",
+        "qos": "1",
+        "retain": "true",
+        "broker": "a2d8b74d0402487b",
+        "x": 980,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "ffe2e9fae5bc269b",
+        "type": "postgresql",
+        "z": "3ca8d078e9fa9972",
+        "name": "SELECT receta OP009",
+        "query": "\nSELECT rv.params_json\nFROM fabrica.recipe_versions rv\nJOIN fabrica.recipes r ON r.receta_id = rv.receta_id\nWHERE r.op_codigo = 'OP009' AND r.activa = true\n  AND rv.version = r.version_actual\nLIMIT 1;\n",
+        "postgreSQLConfig": "c40aa1773d554bc0",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 340,
+        "y": 960,
+        "wires": [
+            [
+                "0c8f96c42332bc71"
+            ]
+        ]
+    },
+    {
+        "id": "bff67efb0a6bf85c",
+        "type": "ui_led",
+        "z": "3ca8d078e9fa9972",
+        "order": 6,
+        "group": "d8d00ba248bd4cf5",
+        "width": 3,
+        "height": 1,
+        "label": "Ultrasonidos",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Ultrasonidos",
+        "x": 500,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "3c2ab332ce21f87e",
+        "type": "ui_led",
+        "z": "3ca8d078e9fa9972",
+        "order": 7,
+        "group": "d8d00ba248bd4cf5",
+        "width": 3,
+        "height": 1,
+        "label": "Bomba",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "Bomba",
+        "x": 500,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "9264efa88f9f6bf2",
+        "type": "ui_led",
+        "z": "3ca8d078e9fa9972",
+        "order": 8,
+        "group": "d8d00ba248bd4cf5",
+        "width": 3,
+        "height": 1,
+        "label": "V.Entrada",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V.Entrada",
+        "x": 500,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "686ffb28b47d6287",
+        "type": "ui_led",
+        "z": "3ca8d078e9fa9972",
+        "order": 9,
+        "group": "d8d00ba248bd4cf5",
+        "width": 3,
+        "height": 1,
+        "label": "V.Salida Dest.",
+        "colorForValue": [
+            {
+                "color": "#ff0000",
+                "value": "false",
+                "valueType": "bool"
+            },
+            {
+                "color": "#008000",
+                "value": "true",
+                "valueType": "bool"
+            }
+        ],
+        "allowColorForValueInMessage": false,
+        "shape": "circle",
+        "showGlow": true,
+        "name": "V.Salida Dest.",
+        "x": 500,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "ee1663535cefd73c",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-contrib-postgresql": "0.15.4",
+            "node-red-node-ui-table": "0.4.5",
+            "node-red-contrib-ui-led": "0.4.11"
+        }
+    }
+]
