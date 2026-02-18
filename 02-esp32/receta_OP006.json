@@ -1,0 +1,24 @@
+{
+  "receta_id":    "RP-OP006_01",
+  "repeticiones": 3,
+  "ciclos": [
+    {
+      "tipo":      "PURGA",
+      "desc":      "Pulsos de aire para expulsar liquido",
+      "n_pulsos":  10,
+      "t_purga_ms": 500
+    },
+    {
+      "tipo":      "CALENTAMIENTO",
+      "desc":      "Aire caliente para evaporar solvente",
+      "t_calor_s": 900,
+      "temp_sp":   65.0
+    },
+    {
+      "tipo":        "VACIO",
+      "desc":        "Venturi activo luego vacio sostenido",
+      "t_venturi_s": 120,
+      "t_vacio_s":   600
+    }
+  ]
+}

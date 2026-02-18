@@ -1,0 +1,27 @@
+{
+  "receta_id":  "RP-OP009_01",
+  "t_ciclo_h":  4.0,
+  "ciclos": [
+    {
+      "tipo":      "DISOLUCION",
+      "desc":      "Fase 1 - Disolucion externa ABS",
+      "us_on":     true,
+      "bomba_on":  true,
+      "bomba_pct": 60
+    },
+    {
+      "tipo":      "DISOLUCION",
+      "desc":      "Fase 2 - Disolucion interna ABS",
+      "us_on":     true,
+      "bomba_on":  true,
+      "bomba_pct": 70
+    },
+    {
+      "tipo":      "DESTILADO",
+      "desc":      "Fase 3 - Destilado recuperacion acetona",
+      "us_on":     false,
+      "bomba_on":  false,
+      "bomba_pct": 0
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "receta_id":    "RP-OP003_01",
+  "repeticiones": 1,
+  "num_valvulas": 4,
+  "naoh_kg_max":  0.08,
+  "ciclos": [
+    {
+      "tipo":       "DISOLUCION",
+      "desc":       "Ciclo suave inicial",
+      "t_bombeo_s": 30,
+      "bomba_pct":  60,
+      "t_aire_s":   10,
+      "t_us_s":     20
+    },
+    {
+      "tipo":       "DISOLUCION",
+      "desc":       "Ciclo intenso",
+      "t_bombeo_s": 45,
+      "bomba_pct":  80,
+      "t_aire_s":   15,
+      "t_us_s":     30
+    },
+    {
+      "tipo":       "DISOLUCION",
+      "desc":       "Ciclo final alta potencia",
+      "t_bombeo_s": 30,
+      "bomba_pct":  100,
+      "t_aire_s":   5,
+      "t_us_s":     20
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "receta_id":    "RP-OP005_01",
+  "repeticiones": 1,
+  "num_valvulas": 2,
+  "ciclos": [
+    {
+      "tipo":       "AGUA",
+      "desc":       "Aclarado con agua desionizada",
+      "t_bombeo_s": 60,
+      "bomba_pct":  70,
+      "t_aire_s":   20,
+      "t_us_s":     40
+    },
+    {
+      "tipo":       "ACIDO_ACETICO",
+      "desc":       "Neutralizacion con acido acetico",
+      "t_bombeo_s": 45,
+      "bomba_pct":  60,
+      "t_aire_s":   15,
+      "t_us_s":     30
+    }
+  ]
+}
