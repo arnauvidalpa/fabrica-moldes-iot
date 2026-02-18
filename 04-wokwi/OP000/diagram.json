@@ -1,0 +1,536 @@
+{
+  "version": 1,
+  "author": "Fabrica Moldes 3D - OP003",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "id": "esp",
+      "type": "wokwi-esp32-devkit-v1",
+      "top": 0,
+      "left": 320,
+      "attrs": {
+        "env": "MACHINE_ID=OP003"
+      }
+    },
+    {
+      "id": "led1",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": 20,
+      "attrs": {
+        "color": "#2ecc71",
+        "label": "V1-NaOH"
+      }
+    },
+    {
+      "id": "r1",
+      "type": "wokwi-resistor",
+      "top": 70,
+      "left": 40,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led2",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": 80,
+      "attrs": {
+        "color": "#2ecc71",
+        "label": "V2-NaOH"
+      }
+    },
+    {
+      "id": "r2",
+      "type": "wokwi-resistor",
+      "top": 70,
+      "left": 100,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led3",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": 140,
+      "attrs": {
+        "color": "#2ecc71",
+        "label": "V3-NaOH"
+      }
+    },
+    {
+      "id": "r3",
+      "type": "wokwi-resistor",
+      "top": 70,
+      "left": 160,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led4",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": 200,
+      "attrs": {
+        "color": "#2ecc71",
+        "label": "V4-NaOH"
+      }
+    },
+    {
+      "id": "r4",
+      "type": "wokwi-resistor",
+      "top": 70,
+      "left": 220,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "mot1",
+      "type": "wokwi-servo",
+      "top": 120,
+      "left": 20,
+      "attrs": {
+        "label": "Bomba-NaOH"
+      }
+    },
+    {
+      "id": "led5",
+      "type": "wokwi-led",
+      "top": 220,
+      "left": 20,
+      "attrs": {
+        "color": "#3498db",
+        "label": "Aire"
+      }
+    },
+    {
+      "id": "r5",
+      "type": "wokwi-resistor",
+      "top": 250,
+      "left": 40,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led6",
+      "type": "wokwi-led",
+      "top": 220,
+      "left": 80,
+      "attrs": {
+        "color": "#1abc9c",
+        "label": "US"
+      }
+    },
+    {
+      "id": "r6",
+      "type": "wokwi-resistor",
+      "top": 250,
+      "left": 100,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led7",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": 700,
+      "attrs": {
+        "color": "#f1c40f",
+        "label": "LED-Espera"
+      }
+    },
+    {
+      "id": "r7",
+      "type": "wokwi-resistor",
+      "top": 70,
+      "left": 720,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led8",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": 760,
+      "attrs": {
+        "color": "#2ecc71",
+        "label": "LED-Activo"
+      }
+    },
+    {
+      "id": "r8",
+      "type": "wokwi-resistor",
+      "top": 70,
+      "left": 780,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "led9",
+      "type": "wokwi-led",
+      "top": 40,
+      "left": 820,
+      "attrs": {
+        "color": "#e74c3c",
+        "label": "LED-Error"
+      }
+    },
+    {
+      "id": "r9",
+      "type": "wokwi-resistor",
+      "top": 70,
+      "left": 840,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "id": "btn1",
+      "type": "wokwi-pushbutton",
+      "top": 120,
+      "left": 700,
+      "attrs": {
+        "color": "#2ecc71",
+        "label": "FASE"
+      }
+    },
+    {
+      "id": "btn2",
+      "type": "wokwi-pushbutton",
+      "top": 120,
+      "left": 760,
+      "attrs": {
+        "color": "#e74c3c",
+        "label": "EMERG"
+      }
+    },
+    {
+      "id": "btn3",
+      "type": "wokwi-pushbutton",
+      "top": 120,
+      "left": 820,
+      "attrs": {
+        "color": "#3498db",
+        "label": "CICLO"
+      }
+    },
+    {
+      "id": "lcd1",
+      "type": "wokwi-lcd2004",
+      "top": 380,
+      "left": 540,
+      "attrs": {
+        "address": "0x27",
+        "pins": "i2c"
+      }
+    },
+    {
+      "id": "kp1",
+      "type": "wokwi-membrane-keypad",
+      "top": 320,
+      "left": 20,
+      "attrs": {
+        "variant": "4x4"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:D26",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "green",
+      []
+    ],
+    [
+      "led1:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D27",
+      "r2:1",
+      "green",
+      []
+    ],
+    [
+      "r2:2",
+      "led2:A",
+      "green",
+      []
+    ],
+    [
+      "led2:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D14",
+      "r3:1",
+      "green",
+      []
+    ],
+    [
+      "r3:2",
+      "led3:A",
+      "green",
+      []
+    ],
+    [
+      "led3:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D12",
+      "r4:1",
+      "green",
+      []
+    ],
+    [
+      "r4:2",
+      "led4:A",
+      "green",
+      []
+    ],
+    [
+      "led4:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mot1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "mot1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mot1:CTL",
+      "esp:D25",
+      "#e67e22",
+      []
+    ],
+    [
+      "esp:D33",
+      "r5:1",
+      "green",
+      []
+    ],
+    [
+      "r5:2",
+      "led5:A",
+      "green",
+      []
+    ],
+    [
+      "led5:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D32",
+      "r6:1",
+      "green",
+      []
+    ],
+    [
+      "r6:2",
+      "led6:A",
+      "green",
+      []
+    ],
+    [
+      "led6:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D21",
+      "r7:1",
+      "green",
+      []
+    ],
+    [
+      "r7:2",
+      "led7:A",
+      "green",
+      []
+    ],
+    [
+      "led7:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D22",
+      "r8:1",
+      "green",
+      []
+    ],
+    [
+      "r8:2",
+      "led8:A",
+      "green",
+      []
+    ],
+    [
+      "led8:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D23",
+      "r9:1",
+      "green",
+      []
+    ],
+    [
+      "r9:2",
+      "led9:A",
+      "green",
+      []
+    ],
+    [
+      "led9:K",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D18",
+      "btn1:1.l",
+      "#3498db",
+      []
+    ],
+    [
+      "btn1:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D19",
+      "btn2:1.l",
+      "#3498db",
+      []
+    ],
+    [
+      "btn2:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:D5",
+      "btn3:1.l",
+      "#3498db",
+      []
+    ],
+    [
+      "btn3:2.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "lcd1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd1:SDA",
+      "esp:D4",
+      "#9b59b6",
+      []
+    ],
+    [
+      "lcd1:SCL",
+      "esp:D15",
+      "#9b59b6",
+      []
+    ],
+    [
+      "kp1:R1",
+      "esp:D13",
+      "#1abc9c",
+      []
+    ],
+    [
+      "kp1:R2",
+      "esp:VP",
+      "#1abc9c",
+      []
+    ],
+    [
+      "kp1:R3",
+      "esp:VN",
+      "#1abc9c",
+      []
+    ],
+    [
+      "kp1:R4",
+      "esp:D34",
+      "#1abc9c",
+      []
+    ],
+    [
+      "kp1:C1",
+      "esp:D35",
+      "#1abc9c",
+      []
+    ],
+    [
+      "kp1:C2",
+      "esp:RX2",
+      "#1abc9c",
+      []
+    ],
+    [
+      "kp1:C3",
+      "esp:TX2",
+      "#1abc9c",
+      []
+    ],
+    [
+      "kp1:C4",
+      "esp:D0",
+      "#1abc9c",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
