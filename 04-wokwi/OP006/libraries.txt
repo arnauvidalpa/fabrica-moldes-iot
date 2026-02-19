@@ -1,0 +1,6 @@
+PubSubClient @ 2.8.0
+ArduinoJson @ 7.0.4
+LiquidCrystal I2C @ 1.1.4
+Keypad @ 3.1.1
+OneWire @ 2.3.7
+DallasTemperature @ 3.11.0
