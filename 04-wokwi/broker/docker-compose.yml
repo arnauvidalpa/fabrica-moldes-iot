@@ -1,0 +1,28 @@
+version: '3.8'
+
+# ── Mosquitto en Docker (alternativa a instalación nativa) ────
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mosquitto_fabrica
+    restart: unless-stopped
+    ports:
+      - "1883:1883"     # MQTT
+      - "9001:9001"     # WebSockets
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./passwd:/mosquitto/config/passwd:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    environment:
+      - TZ=Europe/Madrid
+    networks:
+      - fabrica_net
+
+networks:
+  fabrica_net:
+    driver: bridge
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
