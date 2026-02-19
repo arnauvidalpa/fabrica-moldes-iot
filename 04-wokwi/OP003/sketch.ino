@@ -16,7 +16,7 @@
  *   PIN_BTN_FASE=18  PIN_BTN_EMERG=19  PIN_BTN_CICLO=5
  *   PIN_LED_ESPERA=21  PIN_LED_ACTIVO=22  PIN_LED_ERROR=23
  *   PIN_SDA=4  PIN_SCL=15
- *   KP_ROW:{13,36,39,34}  KP_COL:{35,16,17,0}
+ *   KP_ROW:{13,36,39,34}  KP_COL:{35,16,17,2}
  */
 
 #include <Arduino.h>
@@ -53,6 +53,7 @@
 #define PIN_SDA           4
 #define PIN_SCL          15
 #define PIN_BUILTIN_LED   2
+#define PIN_BOMBA_PWM_CH  0
 
 // ── Teclado 4×4 ───────────────────────────────────────────────
 const byte KP_ROWS = 4, KP_COLS = 4;
@@ -61,7 +62,9 @@ char keymap[KP_ROWS][KP_COLS] = {
   {'7','8','9','C'},{'*','0','#','D'}
 };
 byte rowPins[KP_ROWS] = {13, 36, 39, 34};
-byte colPins[KP_COLS] = {35, 16, 17,  0};
+// Nota: evitamos GPIO0 porque es pin de arranque (strapping) y puede dejar
+// al ESP32 en modo bootloader en Wokwi, impidiendo que inicie el sketch.
+byte colPins[KP_COLS] = {35, 16, 17,  2};
 Keypad keypad(makeKeymap(keymap), rowPins, colPins, KP_ROWS, KP_COLS);
 
 // ── Topics MQTT ───────────────────────────────────────────────
@@ -105,6 +108,23 @@ void relay_on (int p) { if (p>=0) digitalWrite(p, LOW);  }
 void relay_off(int p) { if (p>=0) digitalWrite(p, HIGH); }
 bool relay_is_on(int p) { return p>=0 && digitalRead(p)==LOW; }
 
+void bomba_pwm_init() {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcAttach(PIN_BOMBA_PWM, 5000, 8);
+#else
+  ledcSetup(PIN_BOMBA_PWM_CH, 5000, 8);
+  ledcAttachPin(PIN_BOMBA_PWM, PIN_BOMBA_PWM_CH);
+#endif
+}
+
+void bomba_pwm_write(uint8_t duty) {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcWrite(PIN_BOMBA_PWM, duty);
+#else
+  ledcWrite(PIN_BOMBA_PWM_CH, duty);
+#endif
+}
+
 const char* state_str(State s) {
   switch(s) {
     case State::IDLE:       return "IDLE";
@@ -123,13 +143,13 @@ void set_valve(uint8_t n, bool on) {
 }
 void all_off() {
   for (int i=1;i<=4;i++) set_valve(i,false);
-  relay_off(PIN_BOMBA_PWM); ledcWrite(0, 0); g_bomba_pct=0;
+  relay_off(PIN_BOMBA_PWM); bomba_pwm_write(0); g_bomba_pct=0;
   relay_off(PIN_AIRE);  g_aire_on=false;
   relay_off(PIN_ULTRASONIDOS); g_us_on=false;
 }
 void set_bomba(uint8_t pct) {
   g_bomba_pct = pct>100?100:pct;
-  ledcWrite(0, (uint32_t)g_bomba_pct*255/100);
+  bomba_pwm_write((uint32_t)g_bomba_pct*255/100);
 }
 void set_aire(bool on)  { on?relay_on(PIN_AIRE):relay_off(PIN_AIRE);  g_aire_on=on; }
 void set_us(bool on)    { on?relay_on(PIN_ULTRASONIDOS):relay_off(PIN_ULTRASONIDOS); g_us_on=on; }
@@ -287,9 +307,8 @@ void setup() {
   for (int p : btns) pinMode(p, INPUT_PULLUP);
 
   // PWM bomba
-  ledcSetup(0, 5000, 8);
-  ledcAttachPin(PIN_BOMBA_PWM, 0);
-  ledcWrite(0, 0);
+  bomba_pwm_init();
+  bomba_pwm_write(0);
 
   // I2C + LCD
   Wire.begin(PIN_SDA, PIN_SCL);
