@@ -1,0 +1,20 @@
+[wokwi]
+version = 1
+
+# Opción A – compilando con PlatformIO (recomendado para firmware real):
+elf      = ".pio/build/OP005/firmware.elf"
+firmware = ".pio/build/OP005/firmware.bin"
+
+# Opción B – usando el sketch.ino standalone (sin PlatformIO):
+# elf      = "sketch.ino.elf"
+# firmware = "sketch.ino.bin"
+
+# Pines: VALV_AGUA=26,VALV_ACID=27,BOMBA=25,LLENADO=33,AIRE=32,US=14,LUZ=12
+
+# ── Variables de entorno Wokwi ─────────────────────────────────
+# Configura la IP de tu PC antes de simular:
+[env]
+MACHINE_ID   = "OP005"
+MQTT_BROKER  = "192.168.1.100"
+MQTT_PORT    = "1883"
+WIFI_SSID    = "Wokwi-GUEST"
