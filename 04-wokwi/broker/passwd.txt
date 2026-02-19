@@ -1,0 +1,10 @@
+# Este archivo lo genera mosquitto_passwd. Para crearlo:
+#
+#   sudo mosquitto_passwd -c /etc/mosquitto/passwd fabrica
+#   (introducir contraseña: fab2026)
+#
+# O en modo desarrollo, usa allow_anonymous true en mosquitto.conf
+# y comenta las líneas de password_file.
+#
+# Formato real (bcrypt):
+# fabrica:$7$101$ejemplo_hash_bcrypt...
